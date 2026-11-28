@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { PageHeader, ReserveButtons } from '@/components/Blocks';
+import { GettingHere, PageHeader, ReserveButtons } from '@/components/Blocks';
 import { Reveal } from '@/components/Reveal';
 import { CONTACT } from '@/content/resort';
 
@@ -19,6 +19,8 @@ export default function Contact() {
               WhatsApp is the quickest way to reach us. Tell us your dates and who&rsquo;s coming.
             </p>
             <ReserveButtons tone="light" />
+            <h3 className="h3">Getting here</h3>
+            <GettingHere />
           </Reveal>
           <Reveal delay={120}>
             <address className="card">

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
-import { CONTACT, FACILITIES, NAV, QUICK_FACTS, credits, type PhotoId } from '@/content/resort';
+import { CONTACT, FACILITIES, GETTING_HERE, NAV, QUICK_FACTS, REVIEWS, credits, type PhotoId } from '@/content/resort';
 import { photoSource } from '@/lib/photo';
 import { Icon } from './Icons';
 import { Photo } from './Photo';
@@ -71,6 +71,66 @@ export function ReserveBand() {
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/** A review's first sentence, set large, and the rest. The words themselves never change. */
+export function splitLead(quote: string): [string, string] {
+  const m = quote.match(/^(.+?[.!?]+)\s+([\s\S]*)$/);
+  return m ? [m[1], m[2]] : [quote, ''];
+}
+
+/**
+ * What guests wrote, word for word: each review's first sentence in the display face, the
+ * rest beneath it, set loosely across the page like notes in a guest book.
+ */
+export function Reviews({ tone = 'shell' }: { tone?: 'shell' | 'sand' }) {
+  return (
+    <section className={`section voices voices--${tone}`} aria-labelledby="voices-title">
+      <div className="wrap">
+        <Reveal className="voices__head">
+          <h2 id="voices-title" className="display">
+            In our guests&rsquo; <em>words</em>
+          </h2>
+        </Reveal>
+        <ul className="voices__list">
+          {REVIEWS.map((r, i) => {
+            const [lead, rest] = splitLead(r.quote);
+            return (
+              <li key={r.name} className={`voices__item voices__item--${i}`}>
+                <Reveal as="figure" delay={i * 120}>
+                  <blockquote>
+                    <p>
+                      <span className="voices__lead">{lead}</span> {rest}
+                    </p>
+                  </blockquote>
+                  <figcaption>
+                    <span>
+                      {r.name}
+                      {r.from && <span className="voices__from">, {r.from}</span>}
+                    </span>
+                  </figcaption>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Distances to the nearest stations and the airport. */
+export function GettingHere() {
+  return (
+    <dl className="distances">
+      {GETTING_HERE.map((g) => (
+        <div key={g.place}>
+          <dt>{g.place}</dt>
+          <dd>{g.distance}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

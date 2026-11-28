@@ -1,24 +1,31 @@
-/* Quiet coastal luxury: sand and shell grounds, deep-sea navy, the logo's muted gold used
-   sparingly, Bodoni Moda headings (with an italic turn of phrase) and Jost text. Depth from
-   layered prints, soft long shadows and frosted glass over the sea. Calm motion, nothing fast. */
+/* Warm coastal: sun-warmed sand with a fine grain of real sand in it, a deep dusk brown in
+   place of black, the logo's gold used sparingly, Bodoni Moda headings (with an italic turn
+   of phrase) and Jost text. Depth from prints pegged, pinned and layered, soft long warm
+   shadows, and frosted glass only over film. Calm motion, nothing fast, nothing sudden. */
 
 :root {
-  --sand: #f3ede3;
-  --sand-deep: #e9e1d3;
-  --shell: #faf7f1;
-  --navy: #18203a;
-  --navy-2: #232c4d;
-  --ink: #1f2433;
-  --ink-soft: #5b5446;
+  --sand: #f3e9d8;
+  --sand-deep: #e9dbc3;
+  --shell: #fbf6ee;
+  --dusk: #33241c; /* the warm near-black: footer, solid buttons, labels */
+  --dusk-2: #45322a;
+  --navy: #18203a; /* the logo's own colour, kept for the logo alone */
+  --ink: #2b2019; /* 13:1 on sand */
+  --ink-soft: #5e4a36; /* 6.1:1 on sand-deep */
   --gold: #b8955a;
-  --gold-text: #7a5c28; /* 4.8:1 on sand-deep, 5.3:1 on sand */
-  --gold-light: #d4b98a;
-  --white: #fffdf9;
-  --line: rgb(31 36 51 / 0.14);
+  --gold-text: #6e5020; /* 5.4:1 on sand-deep, 6.2:1 on sand */
+  --gold-light: #e2c48f; /* 8.9:1 on dusk */
+  --white: #fffbf4;
+
+  /* A fine grain of sand over every ground, so no surface is a flat fill. */
+  --grain: url('/textures/sand.svg');
+  --grain-light: url('/textures/sand-light.svg');
+  --line: rgb(43 32 25 / 0.14);
 
   /* --font-display and --font-text are set on <html> by next/font (app/layout.tsx). */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
   --gutter: clamp(20px, 5vw, 80px);
   --section-y: clamp(96px, 12vw, 176px);
   --header-h: 84px;
@@ -51,7 +58,7 @@ html.menu-open {
 
 body {
   margin: 0;
-  background: var(--sand);
+  background: var(--sand) var(--grain);
   color: var(--ink);
   font-family: var(--font-text), sans-serif;
   font-size: 1.0625rem;
@@ -90,11 +97,11 @@ a {
 
 ::selection {
   background: var(--gold-light);
-  color: var(--navy);
+  color: var(--dusk);
 }
 
 :focus-visible {
-  outline: 2px solid var(--navy);
+  outline: 2px solid var(--dusk);
   outline-offset: 4px;
 }
 
@@ -102,9 +109,7 @@ a {
 .hero :focus-visible,
 .pagehead :focus-visible,
 .header:not(.is-scrolled):not(.is-open) :focus-visible,
-.footer :focus-visible,
-.rooms :focus-visible,
-.prime__film :focus-visible {
+.footer :focus-visible {
   outline-color: var(--gold-light);
 }
 
@@ -114,7 +119,7 @@ a {
   top: -60px;
   z-index: 100;
   padding: 10px 16px;
-  background: var(--navy);
+  background: var(--dusk);
   color: var(--white);
 }
 
@@ -146,6 +151,13 @@ a {
   font-weight: 600;
 }
 
+.h3 {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+
 .h2 {
   font-family: var(--font-display), serif;
   font-weight: 500;
@@ -166,8 +178,6 @@ a {
 .band--navy :is(.display, .h2) em,
 .hero .display em,
 .pagehead .display em,
-.rooms :is(.display, .h2) em,
-.prime__film .h2 em,
 .reserve .h2 em {
   color: var(--gold-light);
 }
@@ -196,17 +206,17 @@ a {
   border: 1px solid rgb(255 253 249 / 0.24);
   box-shadow:
     inset 0 1px 0 rgb(255 253 249 / 0.18),
-    0 30px 60px -30px rgb(10 14 28 / 0.55);
+    0 30px 60px -30px rgb(30 20 12 / 0.55);
 }
 
 .glass--dark {
-  background: rgb(16 22 40 / 0.42);
+  background: rgb(38 26 18 / 0.42);
   border-color: rgb(212 185 138 / 0.3);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: rgb(16 22 40 / 0.72);
+    background: rgb(38 26 18 / 0.72);
   }
 }
 
@@ -257,7 +267,7 @@ a {
 
 .btn--solid {
   background: var(--shell);
-  color: var(--navy);
+  color: var(--dusk);
 }
 
 .btn--solid:hover {
@@ -265,12 +275,12 @@ a {
 }
 
 .btn--navy {
-  background: var(--navy);
+  background: var(--dusk);
   color: var(--white);
 }
 
 .btn--navy:hover {
-  background: var(--navy-2);
+  background: var(--dusk-2);
 }
 
 .btn--line {
@@ -286,7 +296,7 @@ a {
 .btn--big {
   min-height: 62px;
   padding-inline: 2.4em;
-  box-shadow: 0 22px 40px -22px rgb(24 32 58 / 0.7);
+  box-shadow: 0 22px 40px -22px rgb(51 36 28 / 0.7);
 }
 
 .textlink {

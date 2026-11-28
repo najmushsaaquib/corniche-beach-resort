@@ -11,9 +11,13 @@ export function HeroVideo() {
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    // The film fades up over its own still once it is really playing, never a hard cut.
+    const shown = () => video.classList.add('is-playing');
+    video.addEventListener('playing', shown, { once: true });
     video.src = window.matchMedia('(max-width: 800px)').matches ? FILMS.hero.srcSmall : FILMS.hero.src;
     // With reduced motion the still stays until the visitor presses Play.
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+    return () => video.removeEventListener('playing', shown);
   }, []);
 
   return (

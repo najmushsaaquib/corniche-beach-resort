@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHeader, ReserveBand } from '@/components/Blocks';
 import { Film } from '@/components/Film';
+import { Hanger } from '@/components/Hanger';
 import { Photo } from '@/components/Photo';
 import { Reveal } from '@/components/Reveal';
 import { FILMS, GALLERY } from '@/content/resort';
@@ -43,21 +44,21 @@ export default function Gallery() {
                 {group.title}
               </h2>
             </Reveal>
-            <div className="prints">
+            <Hanger className="prints" label={`${group.title}: photos`}>
               {group.photos.map((id, i) => {
                 const wide = widePrints(group.photos).has(id);
                 return (
-                  <Reveal key={id} delay={(i % 4) * 70} className={wide ? 'is-wide' : undefined}>
+                  <div key={id} className={wide ? 'is-wide' : undefined}>
                     <Photo
                       id={id}
                       variant="print"
-                      sizes={wide ? '(min-width: 1100px) 44vw, 92vw' : '(min-width: 1100px) 22vw, 46vw'}
+                      sizes={wide ? '(min-width: 1100px) 44vw, 72vw' : '(min-width: 1100px) 22vw, 72vw'}
                       className={i % 3 === 0 ? 'tilt-l' : i % 3 === 2 ? 'tilt-r' : undefined}
                     />
-                  </Reveal>
+                  </div>
                 );
               })}
-            </div>
+            </Hanger>
           </div>
         </section>
       ))}

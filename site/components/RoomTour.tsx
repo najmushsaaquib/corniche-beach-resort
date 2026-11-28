@@ -5,14 +5,18 @@ import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { TOUR } from '@/content/resort';
 import { photoSource } from '@/lib/photo';
 import { nextTab } from '@/lib/tabs';
+import { Hanger } from './Hanger';
 import { Icon } from './Icons';
 import { Photo } from './Photo';
 
 /**
- * The house room by room: one tab per part of it, each a spread of pinned prints. Behind it,
- * the chosen room's first photo is blurred into a warm wash, so the section takes on the
- * colour of the room on show. Keys follow the ARIA tabs pattern: Tab enters the selected tab,
- * arrows, Home and End move and select. Every panel is in the page, so a tap costs nothing.
+ * The house room by room: one tab per part of it, each a spread of prints (pegged to a
+ * drying line on phones). Behind it, the chosen room's first photo is blurred into a soft
+ * wash, so the section takes on the colour of the room on show. Keys follow the ARIA tabs
+ * pattern: Tab enters the selected tab, arrows, Home and End move and select.
+ * All panels share one grid cell and crossfade, so the section keeps the height of the
+ * tallest and never jumps; the hidden ones are inert, invisible and out of the
+ * accessibility tree, but laid out, so their photos have loaded before they are chosen.
  */
 export function RoomTour() {
   const [shown, setShown] = useState(TOUR[0].key);
@@ -66,17 +70,21 @@ export function RoomTour() {
           ))}
         </div>
 
+        <div className="tour__panels">
         {TOUR.map((room) => (
           <div
             key={room.key}
             id={`${id}-panel-${room.key}`}
             role="tabpanel"
             aria-labelledby={`${id}-tab-${room.key}`}
-            hidden={room.key !== shown}
-            className="tour__panel"
+            inert={room.key !== shown}
+            className={`tour__panel${room.key === shown ? ' is-shown' : ''}`}
           >
             <p className="tour__text">{room.text}</p>
-            <div className={`tour__spread tour__spread--${Math.min(room.photos.length, 5)}`}>
+            <Hanger
+              className={`tour__spread tour__spread--${Math.min(room.photos.length, 6)}`}
+              label={`${room.title}: photos`}
+            >
               {room.photos.map((pid, i) => (
                 <Photo
                   key={pid}
@@ -86,9 +94,10 @@ export function RoomTour() {
                   sizes={i === 0 ? '(min-width: 960px) 46vw, 80vw' : '(min-width: 960px) 24vw, 80vw'}
                 />
               ))}
-            </div>
+            </Hanger>
           </div>
         ))}
+        </div>
       </div>
     </div>
   );

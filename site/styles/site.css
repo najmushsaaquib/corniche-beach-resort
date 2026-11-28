@@ -16,8 +16,8 @@
   background: rgb(243 237 227 / 0.82);
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
   backdrop-filter: blur(16px) saturate(1.3);
-  color: var(--navy);
-  box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgb(24 32 58 / 0.4);
+  color: var(--dusk);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgb(51 36 28 / 0.4);
 }
 
 .header.is-open {
@@ -101,7 +101,7 @@
   height: calc(100svh - var(--header-h));
   padding: 32px var(--gutter) 40px;
   background: var(--sand);
-  color: var(--navy);
+  color: var(--dusk);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -124,7 +124,7 @@
 }
 
 .menu .btn {
-  background: var(--navy);
+  background: var(--dusk);
   color: var(--white);
 }
 
@@ -156,7 +156,7 @@
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  background: var(--navy) url('/video/hero-poster.webp') center / cover;
+  background: var(--dusk) url('/video/hero-poster.webp') center / cover;
   color: var(--white);
 }
 
@@ -174,8 +174,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to top, rgb(16 22 40 / 0.78) 0%, rgb(16 22 40 / 0.28) 45%, transparent 70%),
-    linear-gradient(to bottom, rgb(16 22 40 / 0.45), transparent 22%);
+    linear-gradient(to top, rgb(38 26 18 / 0.78) 0%, rgb(38 26 18 / 0.28) 45%, transparent 70%),
+    linear-gradient(to bottom, rgb(38 26 18 / 0.45), transparent 22%);
   pointer-events: none;
 }
 
@@ -203,7 +203,7 @@
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background: var(--navy);
+  background: var(--dusk);
   color: var(--white);
 }
 
@@ -299,8 +299,8 @@
   background: var(--white);
   padding: clamp(7px, 0.8vw, 12px);
   box-shadow:
-    0 1px 2px rgb(24 32 58 / 0.08),
-    0 18px 34px -20px rgb(24 32 58 / 0.4);
+    0 1px 2px rgb(51 36 28 / 0.08),
+    0 18px 34px -20px rgb(51 36 28 / 0.4);
   transition:
     transform 0.9s var(--ease-out),
     box-shadow 0.9s var(--ease-out);
@@ -309,8 +309,8 @@
 .print:hover {
   transform: translateY(-4px) rotate(0deg);
   box-shadow:
-    0 1px 2px rgb(24 32 58 / 0.08),
-    0 26px 44px -22px rgb(24 32 58 / 0.5);
+    0 1px 2px rgb(51 36 28 / 0.08),
+    0 26px 44px -22px rgb(51 36 28 / 0.5);
 }
 
 .print .frame {
@@ -336,14 +336,14 @@
   white-space: nowrap;
   padding: 0.55em 1em 0.5em;
   background: var(--white);
-  color: var(--navy);
+  color: var(--dusk);
   font-weight: 500;
   font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   line-height: 1.2;
   transform: rotate(-1.2deg);
-  box-shadow: 0 4px 10px -4px rgb(24 32 58 / 0.35);
+  box-shadow: 0 4px 10px -4px rgb(51 36 28 / 0.35);
 }
 
 /* The pin: a brass push-pin pressed through the label's top edge, casting a small shadow. */
@@ -358,7 +358,7 @@
   border-radius: 50%;
   background: radial-gradient(circle at 34% 30%, #fbf1d8 0 14%, #d6b47a 32%, #a07c42 64%, #6f5428 100%);
   box-shadow:
-    1px 3px 3px -1px rgb(24 32 58 / 0.45),
+    1px 3px 3px -1px rgb(51 36 28 / 0.45),
     inset -1px -1px 1px rgb(0 0 0 / 0.2);
 }
 
@@ -372,7 +372,7 @@
 .print__credit .credit {
   display: inline-block;
   padding: 0.3em 0.6em;
-  background: rgb(24 32 58 / 0.7);
+  background: rgb(51 36 28 / 0.7);
   color: var(--white);
   font-size: 0.68rem;
 }
@@ -385,7 +385,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  background: var(--navy);
+  background: var(--dusk);
 }
 
 /* On the film the tag hangs from the top edge, clear of the play control. */
@@ -417,7 +417,7 @@
   padding: 0 12px;
   border: 1px solid rgb(255 253 249 / 0.5);
   border-radius: 2px;
-  background: rgb(16 22 40 / 0.35);
+  background: rgb(38 26 18 / 0.35);
   color: var(--white);
   font: 500 0.68rem/1 var(--font-text), sans-serif;
   letter-spacing: 0.2em;
@@ -428,7 +428,7 @@
 }
 
 .motiontoggle:hover {
-  background: rgb(16 22 40 / 0.6);
+  background: rgb(38 26 18 / 0.6);
 }
 
 .film__toggle {
@@ -471,7 +471,7 @@
 }
 
 .band--navy {
-  background: var(--navy);
+  background: var(--dusk);
   color: var(--white);
 }
 
@@ -810,7 +810,7 @@
   gap: 4px;
   padding: clamp(28px, 4vw, 52px);
   background: var(--shell);
-  box-shadow: 0 24px 48px -32px rgb(24 32 58 / 0.4);
+  box-shadow: 0 24px 48px -32px rgb(51 36 28 / 0.4);
 }
 
 .card__name {
@@ -841,7 +841,7 @@
 /* ---------- Footer ---------- */
 
 .footer {
-  background: var(--navy);
+  background: var(--dusk);
   color: rgb(255 253 249 / 0.78);
   font-size: 0.95rem;
   padding-top: clamp(64px, 8vw, 104px);
@@ -936,8 +936,8 @@
 .wall .print,
 .split .print {
   box-shadow:
-    0 2px 4px rgb(24 32 58 / 0.1),
-    0 34px 60px -28px rgb(24 32 58 / 0.55);
+    0 2px 4px rgb(51 36 28 / 0.1),
+    0 34px 60px -28px rgb(51 36 28 / 0.55);
 }
 
 .print--wide .frame {
@@ -1166,7 +1166,7 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--navy);
+  background: var(--dusk);
   color: var(--white);
   padding-block: var(--section-y);
 }
@@ -1212,7 +1212,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgb(24 32 58 / 0.55), rgb(24 32 58 / 0.25) 40%, rgb(24 32 58 / 0.6));
+  background: linear-gradient(to bottom, rgb(51 36 28 / 0.55), rgb(51 36 28 / 0.25) 40%, rgb(51 36 28 / 0.6));
 }
 
 .tour__tabs {
@@ -1255,7 +1255,7 @@
 .tour__tab[aria-selected='true'] {
   background: var(--shell);
   border-color: var(--shell);
-  color: var(--navy);
+  color: var(--dusk);
 }
 
 .tour__tab svg {
@@ -1555,7 +1555,7 @@
   overflow: hidden;
   isolation: isolate;
   padding-block: var(--section-y);
-  background: var(--navy);
+  background: var(--dusk);
   color: var(--white);
 }
 
@@ -1669,5 +1669,424 @@
   .spots__item--1 .spot__text,
   .spots__item--2 .spot__text {
     padding-left: 24px;
+  }
+}
+
+/* =====================================================================================
+   Warm pass: sand underfoot, the rooms in daylight, films mounted at a size they can
+   hold, guests' own words, and prints pegged to a drying line on phones.
+   ===================================================================================== */
+
+/* ---------- Grain: every ground has sand in it ---------- */
+
+.section--shell,
+.section--sand-deep,
+.glance,
+.prime,
+.menu,
+.header.is-open {
+  background-image: var(--grain);
+}
+
+.footer {
+  background-image: var(--grain-light);
+}
+
+/* ---------- Opening: the film fades up out of its own still, never cuts in ---------- */
+
+.hero__video {
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-soft);
+}
+
+.hero__video.is-playing {
+  opacity: 1;
+}
+
+/* A low sun from the right, so the veil reads as evening light, not shade. */
+.hero__veil {
+  background:
+    radial-gradient(120% 80% at 85% 10%, rgb(255 196 128 / 0.18), transparent 60%),
+    linear-gradient(to top, rgb(38 26 18 / 0.78) 0%, rgb(38 26 18 / 0.26) 45%, transparent 70%),
+    linear-gradient(to bottom, rgb(38 26 18 / 0.42), transparent 22%);
+}
+
+/* ---------- Rooms: in daylight, over a soft wash of the room on show ---------- */
+
+.rooms {
+  background: var(--sand) var(--grain);
+  color: var(--ink);
+}
+
+.rooms .display em,
+.rooms .textlink {
+  color: var(--gold-text);
+}
+
+.tour__ambient img {
+  filter: blur(64px) saturate(1.3) sepia(0.3) brightness(1.04);
+}
+
+.tour__ambient img.is-shown {
+  opacity: 0.5;
+}
+
+.tour__ambient::after {
+  background:
+    var(--grain),
+    linear-gradient(
+      to bottom,
+      var(--sand) 0%,
+      rgb(243 233 216 / 0.55) 26%,
+      rgb(243 233 216 / 0.45) 70%,
+      var(--shell) 100%
+    );
+}
+
+.tour__tab {
+  border-color: rgb(43 32 25 / 0.16);
+  background: rgb(255 251 244 / 0.6);
+  color: var(--ink-soft);
+  box-shadow: 0 10px 24px -18px rgb(51 36 28 / 0.5);
+}
+
+.tour__tab:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.tour__tab svg {
+  color: var(--gold-text);
+}
+
+.tour__tab[aria-selected='true'] {
+  background: var(--dusk);
+  border-color: var(--dusk);
+  color: var(--white);
+}
+
+.tour__tab[aria-selected='true'] svg {
+  color: var(--gold-light);
+}
+
+.tour__text {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+/* Every panel sits in the same cell; the chosen one fades up as the last fades out, and the
+   section holds the height of the tallest, so changing room never moves the page. */
+.tour__panels {
+  display: grid;
+}
+
+.tour__panel,
+.tour__panel:not([hidden]) {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+  transition:
+    opacity 0.7s var(--ease-soft),
+    visibility 0s linear 0.7s;
+}
+
+.tour__panel.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.9s var(--ease-soft) 0.12s,
+    visibility 0s;
+}
+
+@media (min-width: 900px) {
+  .tour__spread--6 {
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  }
+  .tour__spread--6 .tour__print--1 {
+    grid-row: span 2;
+  }
+}
+
+/* ---------- Films: mounted like prints, never stretched past what the file holds ---------- */
+
+/* A whisper of film grain over the picture hides compression and matches the paper. */
+.film__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grain-light);
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.film__screen .motiontoggle {
+  z-index: 2;
+}
+
+.film__screen video {
+  filter: saturate(1.06) sepia(0.06);
+}
+
+/* ---------- Home: the area, opened by the drone film ---------- */
+
+.prime {
+  background-color: var(--shell);
+}
+
+.prime__intro {
+  display: grid;
+  gap: clamp(40px, 5vw, 72px);
+  align-items: center;
+  padding-top: var(--section-y);
+}
+
+.prime__text {
+  display: grid;
+  gap: clamp(22px, 2.4vw, 32px);
+}
+
+.prime__film .print--film {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+@media (min-width: 960px) {
+  .prime__intro {
+    grid-template-columns: 5fr 6fr;
+  }
+}
+
+.prime__places {
+  padding-top: clamp(80px, 9vw, 140px);
+}
+
+/* ---------- Guests' words ---------- */
+
+.voices--shell {
+  background: var(--shell) var(--grain);
+}
+
+.voices--sand {
+  background: var(--sand-deep) var(--grain);
+}
+
+.voices__head {
+  margin-bottom: clamp(56px, 7vw, 104px);
+}
+
+.voices__list {
+  display: grid;
+  gap: 64px;
+}
+
+.voices__item figure {
+  position: relative;
+  padding-top: 28px;
+  border-top: 1px solid rgb(184 149 90 / 0.5);
+}
+
+.voices__item blockquote {
+  margin: 0;
+}
+
+.voices__item p {
+  max-width: 44ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.voices__lead {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.1vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.voices__item figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  font-weight: 500;
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.voices__item figcaption::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+.voices__from {
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 900px) {
+  .voices__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(40px, 4.5vw, 72px);
+  }
+  .voices__item--1 {
+    margin-top: 96px;
+  }
+  .voices__item--2 {
+    margin-top: 32px;
+  }
+}
+
+/* ---------- Getting here ---------- */
+
+.distances {
+  max-width: 460px;
+  margin: 8px 0 28px;
+  border-top: 1px solid var(--line);
+}
+
+.distances > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.distances dt {
+  color: var(--ink-soft);
+}
+
+.distances dd {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.contact .h3 {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* ---------- Phones: prints pegged to a drying line ---------- */
+
+/* The line is one sagging span per print, repeated, and scrolls with the prints
+   (background-attachment: local), so each span hangs between two pegs. A print's width
+   and the gap set the span; the pegs sit at the print centres. */
+@media (max-width: 899px) {
+  .hanger {
+    --print-w: 72vw;
+    --peg-gap: 22px;
+    --swing: 0deg;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--peg-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 46px var(--gutter) 28px;
+    background-image: url('/textures/line.svg');
+    background-repeat: repeat-x;
+    background-size: calc(var(--print-w) + var(--peg-gap)) 26px;
+    background-position: calc(var(--gutter) + var(--print-w) / 2) 24px;
+    background-attachment: local;
+  }
+
+  .hanger::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hanger > * {
+    --tilt: -1.2deg;
+    position: relative;
+    flex: 0 0 var(--print-w);
+    margin: 0;
+    scroll-snap-align: center;
+    transform-origin: 50% -20px;
+    transform: rotate(calc(var(--tilt) + var(--swing)));
+    /* An overshooting ease: the print swings past rest once and settles, like paper on a peg. */
+    transition: transform 1.4s cubic-bezier(0.3, 1.65, 0.45, 1);
+  }
+
+  .hanger > :nth-child(even) {
+    --tilt: 1.4deg;
+  }
+
+  .hanger > :nth-child(3n) {
+    --tilt: -0.4deg;
+  }
+
+  /* The peg: a wooden clothes peg with its steel spring, clipped over the print's top edge. */
+  .hanger > *::before {
+    content: '';
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: -28px;
+    width: 13px;
+    height: 40px;
+    margin-left: -6.5px;
+    border-radius: 3px 3px 4px 4px;
+    background:
+      linear-gradient(#8d877c, #b7b1a6 50%, #8d877c) center 44% / 100% 3px no-repeat,
+      linear-gradient(90deg, #9b7146, #d7b083 38%, #c99f6f 62%, #8a6440);
+    box-shadow:
+      0 5px 6px -3px rgb(51 36 28 / 0.5),
+      inset 0 0 0 0.5px rgb(51 36 28 / 0.3);
+  }
+
+  /* Every print on the line is cut to one shape, so the line reads as a set and a room's
+     strip is the same height whichever room is shown. */
+  .hanger .print {
+    height: auto;
+    transform: none;
+  }
+
+  .hanger .print .frame,
+  .hanger > .is-wide .print .frame {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hanger .print:hover {
+    transform: none;
+  }
+
+  .wall__item:nth-child(n),
+  .tour__print:nth-child(n) {
+    transform: rotate(calc(var(--tilt) + var(--swing)));
+  }
+
+  .wall__item--6 {
+    display: block;
+  }
+
+  .wall__head {
+    margin-bottom: 8px;
+  }
+
+  .wall__cta {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .hanger > * {
+    transition: none;
   }
 }

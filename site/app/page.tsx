@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { FacilityList, QuickFacts, ReserveBand, ReserveButtons, TextLink } from '@/components/Blocks';
+import { FacilityList, QuickFacts, ReserveBand, ReserveButtons, Reviews, TextLink } from '@/components/Blocks';
 import { Collage } from '@/components/Collage';
 import { Film } from '@/components/Film';
+import { Hanger } from '@/components/Hanger';
 import { HeroVideo } from '@/components/HeroVideo';
 import { Photo } from '@/components/Photo';
 import { Reveal } from '@/components/Reveal';
@@ -10,7 +11,7 @@ import { RoomTour } from '@/components/RoomTour';
 import { FILMS, GLANCE, HERO, PLACES } from '@/content/resort';
 
 /** The print wall before the gallery link: a mix of sea, house and rooms. */
-const WALL = ['sea-dusk', 'house-day', 'bedroom-bright', 'sunset-shore', 'garden-swing', 'sitout', 'house-lights'] as const;
+const WALL = ['sea-fence', 'house-day', 'terrace', 'sunset-shore', 'garden-swing', 'shore-road', 'house-lights'] as const;
 
 export default function Home() {
   return (
@@ -63,18 +64,22 @@ export default function Home() {
         <RoomTour />
       </section>
 
-      {/* 4. The best of where it is: the drone film, then the beach, the fort and the hills. */}
+      {/* 4. The best of where it is: the drone film as a mounted print (it is a small file, so
+          it is never blown up past what it holds), then the beach, the fort and the hills. */}
       <section className="prime" aria-labelledby="prime-title">
-        <div className="prime__film">
-          <Film film={FILMS.seaToDoor} variant="bare" />
-          <div className="wrap prime__caption">
-            <Reveal className="glass glass--dark prime__pane">
-              <h2 id="prime-title" className="h2">
-                From the surf <em>to the house</em>
-              </h2>
-              <p>{FILMS.seaToDoor.description}</p>
-            </Reveal>
-          </div>
+        <div className="wrap prime__intro">
+          <Reveal className="prime__text">
+            <h2 id="prime-title" className="display">
+              From the surf <em>to your door</em>
+            </h2>
+            <p className="lede lede--ink">
+              Waves, then sand you can drive along, then the beach road, the palms and the house. That is
+              the whole journey from the sea to your room.
+            </p>
+          </Reveal>
+          <Reveal className="prime__film" delay={120}>
+            <Film film={FILMS.seaToDoor} className="tilt-r" />
+          </Reveal>
         </div>
 
         <div className="wrap prime__places">
@@ -107,7 +112,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. A wall of prints, then the full gallery. */}
+      {/* 5. What guests wrote, word for word. */}
+      <Reviews />
+
+      {/* 6. A wall of prints (a drying line on phones), then the full gallery. */}
       <section className="section section--sand-deep wall" aria-labelledby="wall-title">
         <div className="wrap">
           <Reveal className="wall__head">
@@ -115,13 +123,13 @@ export default function Home() {
               A look <em>around</em>
             </h2>
           </Reveal>
-          <div className="wall__prints">
+          <Hanger className="wall__prints" label="A look around: photos">
             {WALL.map((id, i) => (
-              <Reveal key={id} delay={(i % 4) * 80} className={`wall__item wall__item--${i}`}>
-                <Photo id={id} variant="print" sizes="(min-width: 960px) 24vw, 46vw" />
-              </Reveal>
+              <div key={id} className={`wall__item wall__item--${i}`}>
+                <Photo id={id} variant="print" sizes="(min-width: 960px) 24vw, 72vw" />
+              </div>
             ))}
-          </div>
+          </Hanger>
           <div className="wall__cta">
             <Link className="btn btn--navy btn--big" href="/gallery">
               See the full gallery

@@ -191,6 +191,54 @@
       1280
     ]
   },
+  "terrace": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "shore-road": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      800,
+      1200
+    ]
+  },
+  "sea-fence": {
+    "width": 1079,
+    "height": 818,
+    "widths": [
+      800,
+      1079
+    ]
+  },
+  "kitchenette-counter": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      800,
+      960
+    ]
+  },
+  "sitting-room": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      800,
+      960
+    ]
+  },
+  "bedroom-panel": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      800,
+      960
+    ]
+  },
   "beach-drive": {
     "width": 3164,
     "height": 1783,

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ReserveBand, TextLink } from '@/components/Blocks';
+import { GettingHere, ReserveBand, Reviews, TextLink } from '@/components/Blocks';
 import { Collage } from '@/components/Collage';
 import { Film } from '@/components/Film';
 import { Photo } from '@/components/Photo';
@@ -29,6 +29,7 @@ export default function About() {
               The resort faces Muzhappilangad Drive-in Beach, considered the longest drive-in beach in
               Asia and featured among the top six beaches for driving in the world.
             </p>
+            <GettingHere />
             <TextLink href="/explore">Explore the area</TextLink>
           </Reveal>
           <Reveal delay={120}>
@@ -70,6 +71,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <Reviews tone="sand" />
 
       <ReserveBand />
     </>

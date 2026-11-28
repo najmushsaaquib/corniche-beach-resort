@@ -37,6 +37,13 @@ const SOURCES = {
   'kitchenette-stove': 'photos/k1.jpg',
   'kitchenette-fridge': 'photos/IMG-20241230-WA0008.jpg',
   sitting: 'photos/IMG-20241230-WA0020.jpg',
+  // From the old site's Gallery page
+  terrace: 'photos/1.jpg',
+  'shore-road': 'photos/222249470.jpg',
+  'sea-fence': 'photos/224718711.jpg',
+  'kitchenette-counter': 'photos/k2.jpg',
+  'sitting-room': 'photos/r1.jpg',
+  'bedroom-panel': 'photos/r2.jpg',
   // Openly licensed area photos (credits in ../reference/area/credits.json)
   'beach-drive': 'area/beach-drive.jpg',
   'beach-fisherman': 'area/beach-fisherman.jpg',

@@ -1,8 +1,9 @@
 /**
  * Everything the page says, in one place, kept apart from how it looks, so a second
  * visual direction can be built from the same content. Every fact here comes from the
- * current site (reference/copy.md). Don't add room counts, rates, timings or reviews:
- * the owners haven't confirmed any.
+ * current site (reference/copy.md and its About, Facilities and Contact pages). Don't add
+ * room counts, rates or timings: the owners haven't confirmed any. Guest reviews are copied
+ * exactly as the old site shows them, spelling included; never edit their words.
  */
 import photoSizes from './photo-sizes.json';
 
@@ -57,6 +58,12 @@ export const PHOTOS = {
   'kitchenette-stove': { alt: 'A kitchenette with a stove, sink, cabinets and a fridge', label: 'Kitchenette' },
   'kitchenette-fridge': { alt: 'A kitchenette with a tall fridge, sink and wooden cabinets', label: 'Kitchenette' },
   sitting: { alt: 'A sitting area with a wooden bench and wooden blinds', label: 'Sitting area' },
+  terrace: { alt: 'A wide tiled terrace with two stools, open to coconut palms and the sea', label: 'The terrace' },
+  'shore-road': { alt: 'The beach road between green verges, running towards the sea at sunset', label: 'The beach road' },
+  'sea-fence': { alt: 'The sea at sunset beyond a white fence, the beach road and coconut palms', label: 'The sea over the fence' },
+  'kitchenette-counter': { alt: 'A kitchenette counter with a sink and wooden cabinets beside a panelled door', label: 'Kitchenette' },
+  'sitting-room': { alt: 'A bright room with a wooden bench, and a bed seen through the doorway', label: 'Sitting area' },
+  'bedroom-panel': { alt: 'A bedroom with a carved wooden bed, a wood-panelled wall and wooden blinds', label: 'Bedroom' },
   'beach-drive': {
     alt: 'Cars driving on the wide, flat sand of Muzhappilangad beach under a blue sky',
     label: 'Drive-in beach',
@@ -196,6 +203,37 @@ export const FACILITIES: { name: string; detail: string[]; icon: FacilityIcon }[
   },
 ];
 
+/**
+ * What guests wrote, exactly as the old site's About page shows it (spelling and all).
+ * The site gives a name, sometimes a country, and no stars or source, so neither do we.
+ */
+export const REVIEWS: { quote: string; name: string; from?: string }[] = [
+  {
+    quote:
+      'Amazing place for a comfortable stay. The location is beautiful, you can hear and watch the sea from the room/balcony. The place might not be very luxiourous, but it is neat, safe and comfortable. The host is very cordial, the folks at the property who got us tea and arranged for meals were also very hospitable. Even the food was authentic and hygienic. Would definitely recommend and visit again!',
+    name: 'Chandini M',
+    from: 'India',
+  },
+  {
+    quote:
+      'A very good home stay.. the caretaker is good and the food provided is homely. Muzhapilangad is a small place and no good eateries in the place otherwise. One have to go thalaserry or kannur.. the place has got one room in the ground abd upper floor with a sea view. The beach is about 4 kms length and Asia’s longest drive in Beach.. an unique beach',
+    name: 'Franklin S',
+    from: 'India',
+  },
+  {
+    quote:
+      'The very best home stay at the Asia’s longest drive in beach. The hosts were awesome, very beautiful view from the balcony, the very best place for family enjoyment at the beach which is so child friendly that even a 3 year old can swim in the sea safely with floats. Food is heavenly, home cooked, hygienic and very affordable. Sea food is the best, caught fresh from the sea and served fresh immediately. Must visit for any beach lover with a drive in option not available any where else in India I think. Kudos to the owner for a pleasant serene stay',
+    name: 'M S',
+  },
+];
+
+/** Distances from the old site's About page. */
+export const GETTING_HERE: { place: string; distance: string }[] = [
+  { place: 'Thalassery Railway Station', distance: '10 km' },
+  { place: 'Kannur Railway Station', distance: '16 km' },
+  { place: 'Kannur International Airport', distance: '30 km' },
+];
+
 export const PLACES: { id: string; name: string; where: string; text: string; photo: PhotoId }[] = [
   {
     id: 'beach',
@@ -223,7 +261,7 @@ export const PLACES: { id: string; name: string; where: string; text: string; ph
 export const GALLERY: { title: string; photos: PhotoId[] }[] = [
   {
     title: 'The sea',
-    photos: ['sea-dusk', 'sunset-shore', 'sunset-palms', 'sea-waves', 'palms-path', 'beach-fisherman'],
+    photos: ['sea-dusk', 'sea-fence', 'sunset-shore', 'sunset-palms', 'shore-road', 'sea-waves', 'palms-path', 'beach-fisherman'],
   },
   {
     title: 'The house and garden',
@@ -243,13 +281,17 @@ export const GALLERY: { title: string; photos: PhotoId[] }[] = [
     title: 'Rooms and terraces',
     photos: [
       'bedroom-sea',
+      'terrace',
       'bedroom-ac',
       'balcony-swing',
       'kitchenette-stove',
       'sitout',
       'bedroom-twin',
+      'bedroom-panel',
       'bedroom-wardrobe',
       'sitting',
+      'sitting-room',
+      'kitchenette-counter',
       'kitchenette-fridge',
       'bedroom-bright',
     ],
@@ -293,21 +335,21 @@ export const TOUR: { key: string; title: string; text: string; icon: TourIcon; p
     title: 'Bedrooms',
     text: 'Air-conditioned, with a seating and/or dining area. Watch the sea through your room window.',
     icon: 'bed',
-    photos: ['bedroom-sea', 'bedroom-wardrobe', 'bedroom-ac', 'bedroom-twin', 'bedroom-bright'],
+    photos: ['bedroom-sea', 'bedroom-panel', 'bedroom-wardrobe', 'bedroom-ac', 'bedroom-twin', 'bedroom-bright'],
   },
   {
     key: 'kitchen',
     title: 'Kitchenette',
     text: 'A fully equipped kitchenette in every unit, so you can cook your own meals. Asian and halal breakfast is served each morning.',
     icon: 'cooking',
-    photos: ['kitchenette-stove', 'kitchenette-fridge', 'sitting'],
+    photos: ['kitchenette-stove', 'kitchenette-counter', 'kitchenette-fridge', 'sitting-room', 'sitting'],
   },
   {
     key: 'terraces',
     title: 'Balcony and terrace',
     text: 'A balcony swing and a sit-out terrace, open to the palms and the sea.',
     icon: 'sofa',
-    photos: ['balcony-swing', 'sitout', 'palms-path'],
+    photos: ['terrace', 'balcony-swing', 'sitout', 'sea-fence', 'palms-path'],
   },
   {
     key: 'garden',
