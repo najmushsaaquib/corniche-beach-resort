@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openship.io/openship.schema.json",
+  "packageManager": "bun",
+  "buildImage": "node:22",
+  "installCommand": "bun install --frozen-lockfile",
+  "routes": {
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "spaFallback": false
+  }
+}

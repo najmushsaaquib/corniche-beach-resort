@@ -50,6 +50,10 @@ All units include a fully equipped kitchenette, allowing guests to prepare their
 
 The footer's social links point at the Avada theme's demo accounts (ThemeFusion), not at the resort's own accounts.
 
+## Footer
+- "© Copyright 2012 - 2026"
+
 ## Photo notes
-- They are phone photos at 1280px or less: garden and gazebo, swing, the building at night, bedrooms, an empty sitting room, food.
-- The set has no clean sea-view or beach shot of the resort itself. This is the biggest gap for a "more beautiful" redesign.
+- They are phone photos at 1280px or less. They show the sea at sunset and dusk, the balcony swing chair and the sit-out terrace facing the sea, the garden (gazebo, swings, lawn), the building by day and lit at night, bedrooms, kitchenettes and a sitting room.
+- The logo is gold palms and gold serif lettering on navy ("CORNICHE BEACH RESORT · A SEA SIDE GETAWAY · Experience Tranquility").
+- Openly licensed area photos are in `area/`, with credits in `area/credits.json`.

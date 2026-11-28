@@ -1,0 +1,54 @@
+import type { Metadata } from 'next';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { PageHeader, ReserveButtons } from '@/components/Blocks';
+import { Reveal } from '@/components/Reveal';
+import { CONTACT } from '@/content/resort';
+
+export const metadata: Metadata = { title: 'Contact' };
+
+export default function Contact() {
+  return (
+    <>
+      <PageHeader title="Advance reservations" intro="Message us on WhatsApp or call to plan your stay." photo="sea-dusk" />
+
+      <section className="section">
+        <div className="wrap split contact">
+          <Reveal className="split__text">
+            <h2 className="h2">Reserve your stay</h2>
+            <p className="lede lede--ink">
+              WhatsApp is the quickest way to reach us. Tell us your dates and who&rsquo;s coming.
+            </p>
+            <ReserveButtons tone="light" />
+          </Reveal>
+          <Reveal delay={120}>
+            <address className="card">
+              <p className="card__name">{CONTACT.name}</p>
+              <p className="card__row">
+                <MapPin size={20} strokeWidth={1.25} aria-hidden="true" />
+                <span>
+                  {CONTACT.addressLines[0]}
+                  <br />
+                  {CONTACT.addressLines[1]}
+                </span>
+              </p>
+              <p className="card__row">
+                <Phone size={20} strokeWidth={1.25} aria-hidden="true" />
+                <a href={CONTACT.tel}>{CONTACT.phoneDisplay}</a>
+              </p>
+              <p className="card__row">
+                <Mail size={20} strokeWidth={1.25} aria-hidden="true" />
+                <a href={`mailto:${CONTACT.email}`}>
+                  {CONTACT.email.split('@')[0]}@<wbr />
+                  {CONTACT.email.split('@')[1]}
+                </a>
+              </p>
+              <a className="textlink" href={CONTACT.map} target="_blank" rel="noopener">
+                Open in Google Maps
+              </a>
+            </address>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

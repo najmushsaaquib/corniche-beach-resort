@@ -1,0 +1,340 @@
+/* Quiet coastal luxury: sand and shell grounds, deep-sea navy, the logo's muted gold used
+   sparingly, Bodoni Moda headings (with an italic turn of phrase) and Jost text. Depth from
+   layered prints, soft long shadows and frosted glass over the sea. Calm motion, nothing fast. */
+
+:root {
+  --sand: #f3ede3;
+  --sand-deep: #e9e1d3;
+  --shell: #faf7f1;
+  --navy: #18203a;
+  --navy-2: #232c4d;
+  --ink: #1f2433;
+  --ink-soft: #5b5446;
+  --gold: #b8955a;
+  --gold-text: #7a5c28; /* 4.8:1 on sand-deep, 5.3:1 on sand */
+  --gold-light: #d4b98a;
+  --white: #fffdf9;
+  --line: rgb(31 36 51 / 0.14);
+
+  /* --font-display and --font-text are set on <html> by next/font (app/layout.tsx). */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(20px, 5vw, 80px);
+  --section-y: clamp(96px, 12vw, 176px);
+  --header-h: 84px;
+
+  color-scheme: light;
+  accent-color: var(--gold);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--gold) var(--sand);
+  -webkit-text-size-adjust: 100%;
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-text), sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.75;
+  caret-color: var(--gold);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+
+.band--navy :focus-visible,
+.hero :focus-visible,
+.pagehead :focus-visible,
+.header:not(.is-scrolled):not(.is-open) :focus-visible,
+.footer :focus-visible,
+.rooms :focus-visible,
+.prime__film :focus-visible {
+  outline-color: var(--gold-light);
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Type ---------- */
+
+.display {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.display--hero {
+  font-size: clamp(3.3rem, 8.6vw, 6rem);
+  line-height: 0.98;
+  font-weight: 600;
+}
+
+.h2 {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(2.15rem, 4.2vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+/* The italic turn at the end of a heading: Bodoni's italic, lighter, in the logo's gold. */
+.display em,
+.h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-text);
+}
+
+.band--navy :is(.display, .h2) em,
+.hero .display em,
+.pagehead .display em,
+.rooms :is(.display, .h2) em,
+.prime__film .h2 em,
+.reserve .h2 em {
+  color: var(--gold-light);
+}
+
+.display--hero em {
+  display: block;
+}
+
+.lede {
+  font-size: clamp(1.12rem, 1.45vw, 1.3rem);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 40ch;
+}
+
+.lede--ink {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+/* Frosted glass, used only where text sits over moving film or a photograph. */
+.glass {
+  background: rgb(255 253 249 / 0.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid rgb(255 253 249 / 0.24);
+  box-shadow:
+    inset 0 1px 0 rgb(255 253 249 / 0.18),
+    0 30px 60px -30px rgb(10 14 28 / 0.55);
+}
+
+.glass--dark {
+  background: rgb(16 22 40 / 0.42);
+  border-color: rgb(212 185 138 / 0.3);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(16 22 40 / 0.72);
+  }
+}
+
+.btn,
+.textlink,
+.where {
+  font-family: var(--font-text), sans-serif;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Actions ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  min-height: 54px;
+  padding: 0 1.9em;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  text-decoration: none;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out);
+}
+
+.btn--solid {
+  background: var(--shell);
+  color: var(--navy);
+}
+
+.btn--solid:hover {
+  background: var(--gold-light);
+}
+
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn--navy:hover {
+  background: var(--navy-2);
+}
+
+.btn--line {
+  border-color: currentColor;
+  color: inherit;
+  background: transparent;
+}
+
+.btn--line:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.btn--big {
+  min-height: 62px;
+  padding-inline: 2.4em;
+  box-shadow: 0 22px 40px -22px rgb(24 32 58 / 0.7);
+}
+
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  padding-block: 10px;
+  color: var(--gold-text);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: gap 0.5s var(--ease-out);
+}
+
+.textlink:hover {
+  gap: 1.3em;
+}
+
+/* ---------- Motion ---------- */
+
+/* First paint: page titles rise in once, before any script runs. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 1.3s var(--ease-out) both;
+  }
+  .enter--2 {
+    animation-delay: 0.18s;
+  }
+  .enter--3 {
+    animation-delay: 0.36s;
+  }
+
+  /* The drone film's entrance, the one scroll-driven moment; only once JS has marked the page. */
+  .js .reveal--motion {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition:
+      opacity 1.4s var(--ease-out),
+      transform 1.6s var(--ease-out);
+  }
+  .js .reveal--motion.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}

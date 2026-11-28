@@ -1,0 +1,242 @@
+{
+  "sunset-palms": {
+    "width": 1360,
+    "height": 1020,
+    "widths": [
+      800,
+      1360
+    ]
+  },
+  "sea-dusk": {
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "sea-waves": {
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ]
+  },
+  "sunset-shore": {
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ]
+  },
+  "palms-path": {
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ]
+  },
+  "balcony-swing": {
+    "width": 1280,
+    "height": 720,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "sitout": {
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      800,
+      1080
+    ]
+  },
+  "house-day": {
+    "width": 574,
+    "height": 1020,
+    "widths": [
+      574
+    ]
+  },
+  "porch": {
+    "width": 765,
+    "height": 1020,
+    "widths": [
+      765
+    ]
+  },
+  "house-dusk": {
+    "width": 1358,
+    "height": 1020,
+    "widths": [
+      800,
+      1358
+    ]
+  },
+  "house-night": {
+    "width": 1280,
+    "height": 961,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "house-lights": {
+    "width": 1160,
+    "height": 868,
+    "widths": [
+      800,
+      1160
+    ]
+  },
+  "parking": {
+    "width": 1236,
+    "height": 720,
+    "widths": [
+      800,
+      1236
+    ]
+  },
+  "garden-gazebo": {
+    "width": 1280,
+    "height": 576,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "garden-swing": {
+    "width": 1280,
+    "height": 576,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "garden-lawn": {
+    "width": 459,
+    "height": 1020,
+    "widths": [
+      459
+    ]
+  },
+  "garden-path": {
+    "width": 576,
+    "height": 1280,
+    "widths": [
+      576
+    ]
+  },
+  "bedroom-sea": {
+    "width": 1360,
+    "height": 766,
+    "widths": [
+      800,
+      1360
+    ]
+  },
+  "bedroom-ac": {
+    "width": 766,
+    "height": 1020,
+    "widths": [
+      766
+    ]
+  },
+  "bedroom-twin": {
+    "width": 1358,
+    "height": 1020,
+    "widths": [
+      800,
+      1358
+    ]
+  },
+  "bedroom-bright": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "bedroom-wardrobe": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      800,
+      960
+    ]
+  },
+  "kitchenette-stove": {
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      800,
+      1080
+    ]
+  },
+  "kitchenette-fridge": {
+    "width": 1080,
+    "height": 819,
+    "widths": [
+      800,
+      1080
+    ]
+  },
+  "sitting": {
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "beach-drive": {
+    "width": 3164,
+    "height": 1783,
+    "widths": [
+      800,
+      1800
+    ]
+  },
+  "beach-fisherman": {
+    "width": 3840,
+    "height": 2560,
+    "widths": [
+      800,
+      1800
+    ]
+  },
+  "beach-sunset": {
+    "width": 3264,
+    "height": 1836,
+    "widths": [
+      800,
+      1800
+    ]
+  },
+  "fort-walls": {
+    "width": 3032,
+    "height": 2186,
+    "widths": [
+      800,
+      1800
+    ]
+  },
+  "fort-corridor": {
+    "width": 3840,
+    "height": 2160,
+    "widths": [
+      800,
+      1800
+    ]
+  },
+  "pythal-ridge": {
+    "width": 3840,
+    "height": 2233,
+    "widths": [
+      800,
+      1800
+    ]
+  }
+}

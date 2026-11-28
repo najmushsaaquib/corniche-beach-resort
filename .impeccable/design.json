@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T07:25:50+00:00",
+  "title": "Design System: Corniche Beach Resort",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Deep-Sea Navy",
+        "canonical": "oklch(25.0% 0.051 269.6)",
+        "tonalRamp": [
+          "#040920",
+          "#1b233e",
+          "#37415d",
+          "#56607f",
+          "#7681a2",
+          "#98a4c6",
+          "#bcc8eb",
+          "#e8eeff"
+        ]
+      },
+      "navy-2": {
+        "role": "primary",
+        "displayName": "Navy Dusk",
+        "canonical": "oklch(30.2% 0.061 270.9)",
+        "tonalRamp": [
+          "#040724",
+          "#1a2243",
+          "#364063",
+          "#545f84",
+          "#7481a8",
+          "#97a4cc",
+          "#bac8f2",
+          "#e8eeff"
+        ]
+      },
+      "navy-veil": {
+        "role": "primary",
+        "displayName": "Navy Veil",
+        "canonical": "oklch(20.4% 0.037 269.0)",
+        "tonalRamp": [
+          "#060a1b",
+          "#1e2437",
+          "#3a4156",
+          "#586177",
+          "#798299",
+          "#9ba5bd",
+          "#bfc9e2",
+          "#e8eeff"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Logo Gold",
+        "canonical": "oklch(68.9% 0.088 79.6)",
+        "tonalRamp": [
+          "#120900",
+          "#322202",
+          "#573d05",
+          "#7b5b1d",
+          "#9e7c41",
+          "#c29f64",
+          "#e8c387",
+          "#ffeccd"
+        ]
+      },
+      "gold-text": {
+        "role": "secondary",
+        "displayName": "Antique Gold Ink",
+        "canonical": "oklch(53.3% 0.083 80.1)",
+        "tonalRamp": [
+          "#120900",
+          "#322202",
+          "#573d05",
+          "#7a5b22",
+          "#9d7d45",
+          "#c1a067",
+          "#e6c48b",
+          "#ffeccd"
+        ]
+      },
+      "gold-light": {
+        "role": "secondary",
+        "displayName": "Pale Brass",
+        "canonical": "oklch(79.8% 0.069 81.2)",
+        "tonalRamp": [
+          "#120900",
+          "#322201",
+          "#553e0e",
+          "#755d30",
+          "#987e51",
+          "#bba173",
+          "#e0c596",
+          "#ffeccc"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "oklch(94.8% 0.015 80.7)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#29241d",
+          "#464139",
+          "#666058",
+          "#878279",
+          "#aaa49b",
+          "#cec8bf",
+          "#f4eee4"
+        ]
+      },
+      "shell": {
+        "role": "neutral",
+        "displayName": "Shell",
+        "canonical": "oklch(97.7% 0.009 84.6)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#272520",
+          "#44423d",
+          "#63615c",
+          "#85827d",
+          "#a7a59f",
+          "#ccc9c3",
+          "#f1eee8"
+        ]
+      },
+      "sand-deep": {
+        "role": "neutral",
+        "displayName": "Sand Deep",
+        "canonical": "oklch(91.2% 0.021 81.8)",
+        "tonalRamp": [
+          "#100a03",
+          "#2a241a",
+          "#484136",
+          "#676054",
+          "#898175",
+          "#aca497",
+          "#d0c8ba",
+          "#f6eddf"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(99.4% 0.006 84.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#43423f",
+          "#63615e",
+          "#84827e",
+          "#a7a5a1",
+          "#cbc9c5",
+          "#f0eeea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(26.2% 0.029 270.1)",
+        "tonalRamp": [
+          "#070a17",
+          "#1f2433",
+          "#3c4152",
+          "#5b6172",
+          "#7b8294",
+          "#9ea5b8",
+          "#c2c9dd",
+          "#e8eefe"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Driftwood",
+        "canonical": "oklch(44.8% 0.024 84.6)",
+        "tonalRamp": [
+          "#100a02",
+          "#2a2418",
+          "#484134",
+          "#686052",
+          "#898172",
+          "#aca495",
+          "#d0c8b8",
+          "#f6eedd"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(31 36 51 / 0.14)",
+        "tonalRamp": [
+          "#070a17",
+          "#1f2433",
+          "#3c4152",
+          "#5b6172",
+          "#7b8294",
+          "#9ea5b8",
+          "#c2c9dd",
+          "#e8eefe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-hero": {
+        "displayName": "Display Hero",
+        "purpose": "The home title over the hero film only."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Inner page titles and the home welcome statement."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Place, facility, card and footer names; phone menu links at 2.3rem."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The paragraph under a heading, 34 to 52ch; weight 400 in Driftwood on light grounds."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Small Caps",
+        "purpose": "Buttons, text links, nav, film captions, location lines."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Print tags and the motion toggle only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "print-rest",
+        "value": "0 1px 2px rgb(24 32 58 / 0.08), 0 18px 34px -20px rgb(24 32 58 / 0.4)",
+        "purpose": "A gallery print at rest."
+      },
+      {
+        "name": "print-lifted",
+        "value": "0 1px 2px rgb(24 32 58 / 0.08), 0 26px 44px -22px rgb(24 32 58 / 0.5)",
+        "purpose": "A print on hover, with a 4px rise."
+      },
+      {
+        "name": "tag",
+        "value": "0 4px 10px -4px rgb(24 32 58 / 0.35)",
+        "purpose": "The pinned label held off the print."
+      },
+      {
+        "name": "pin",
+        "value": "1px 3px 3px -1px rgb(24 32 58 / 0.45), inset -1px -1px 1px rgb(0 0 0 / 0.2)",
+        "purpose": "The brass pin head."
+      },
+      {
+        "name": "card",
+        "value": "0 24px 48px -32px rgb(24 32 58 / 0.4)",
+        "purpose": "The contact card."
+      },
+      {
+        "name": "header-rule",
+        "value": "0 1px 0 rgb(31 36 51 / 0.14)",
+        "purpose": "Hairline under the header once on sand."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The single easing curve for every transition and entrance."
+      },
+      {
+        "name": "control",
+        "value": "0.5s",
+        "purpose": "Button fills, colours, borders, text-link gap (header 0.6s, toggle 0.4s)."
+      },
+      {
+        "name": "print-lift",
+        "value": "0.9s",
+        "purpose": "Print rise, straighten and shadow."
+      },
+      {
+        "name": "enter",
+        "value": "1.3s; stagger 0.18s",
+        "purpose": "Page title and lede rise 18px once on first paint; reduced motion skips it."
+      },
+      {
+        "name": "film-reveal",
+        "value": "opacity 1.4s, transform 1.6s; from translateY(28px) scale(0.985)",
+        "purpose": "The home drone film, the only scroll-driven entrance."
+      },
+      {
+        "name": "image-drift",
+        "value": "scale(1.03) over 1.6s",
+        "purpose": "Plain photos and place links on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "places",
+        "value": "760px"
+      },
+      {
+        "name": "nav",
+        "value": "900px"
+      },
+      {
+        "name": "split",
+        "value": "960px"
+      },
+      {
+        "name": "wide",
+        "value": "1100px"
+      }
+    ],
+    "photoGrade": {
+      "source": "site/scripts/optimize-photos.mjs",
+      "own": {
+        "saturation": 0.88,
+        "blue": 0.93,
+        "lift": 8
+      },
+      "area": {
+        "saturation": 0.6,
+        "blue": 0.86,
+        "lift": 14
+      },
+      "purpose": "One warm, slightly desaturated grade for every photo; borrowed area photos get the stronger dose."
+    }
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary action over images and on navy: Reserve on WhatsApp.",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-btn ds-btn-solid\" href=\"#\">Reserve on WhatsApp</a></div>",
+      "css": ".ds-dark{background:#18203a;padding:32px}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;min-height:54px;padding:0 1.9em;border:1px solid transparent;border-radius:2px;text-decoration:none;line-height:1;font-family:var(--font-text,'Jost'),sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background-color .5s cubic-bezier(0.22, 1, 0.36, 1),color .5s cubic-bezier(0.22, 1, 0.36, 1),border-color .5s cubic-bezier(0.22, 1, 0.36, 1)}.ds-btn:focus-visible{outline:1.5px solid #b8955a;outline-offset:4px}.ds-btn-solid{background:#faf7f1;color:#18203a}.ds-btn-solid:hover{background:#d4b98a}"
+    },
+    {
+      "name": "Navy Button",
+      "kind": "button",
+      "refersTo": "button-navy",
+      "description": "Primary action on light grounds and in the phone menu.",
+      "html": "<a class=\"ds-btn ds-btn-navy\" href=\"#\">Reserve on WhatsApp</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.9em;border:1px solid transparent;border-radius:2px;text-decoration:none;line-height:1;font-family:var(--font-text,'Jost'),sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;transition:background-color .5s cubic-bezier(0.22, 1, 0.36, 1)}.ds-btn:focus-visible{outline:1.5px solid #b8955a;outline-offset:4px}.ds-btn-navy{background:#18203a;color:#fffdf9}.ds-btn-navy:hover{background:#232c4d}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action (the phone number) beside the primary; also the header Reserve.",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-btn ds-btn-line\" href=\"#\">+91 89518 47310</a></div>",
+      "css": ".ds-dark{background:#18203a;color:#fffdf9;padding:32px}.ds-btn{display:inline-flex;align-items:center;min-height:54px;padding:0 1.9em;border:1px solid currentColor;border-radius:2px;text-decoration:none;line-height:1;font-family:var(--font-text,'Jost'),sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:inherit;background:transparent;transition:background-color .5s cubic-bezier(0.22, 1, 0.36, 1)}.ds-btn-line:hover{background:rgb(255 255 255 / .1)}.ds-btn:focus-visible{outline:1.5px solid #b8955a;outline-offset:4px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Gold small-caps link with a full underline and an arrow that eases away on hover.",
+      "html": "<a class=\"ds-textlink\" href=\"#\">The stay <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-textlink{display:inline-flex;align-items:center;gap:.9em;padding-block:10px;color:#7a5c28;text-decoration:none;font-family:var(--font-text,'Jost'),sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;background:linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat;transition:gap .5s cubic-bezier(0.22, 1, 0.36, 1)}.ds-textlink:hover{gap:1.3em}.ds-textlink:focus-visible{outline:1.5px solid #b8955a;outline-offset:4px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Scrolled state of the fixed header: Caslon name, small-caps links with a growing underline, gold-outlined Reserve.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-brand\">Corniche Beach Resort</span><nav><a href=\"#\" aria-current=\"page\">About</a><a href=\"#\">Stay</a><a href=\"#\">Gallery</a></nav><a class=\"ds-reserve\" href=\"#\">Reserve</a></header>",
+      "css": ".ds-header{display:flex;align-items:center;gap:40px;height:84px;padding:0 40px;background:#f3ede3;color:#18203a;box-shadow:0 1px 0 rgb(31 36 51 / .14)}.ds-brand{margin-right:auto;font-family:var(--font-display,'Libre Caslon Display'),serif;font-size:1.3rem;letter-spacing:.01em}.ds-header nav{display:flex;gap:32px}.ds-header nav a,.ds-reserve{font-family:var(--font-text,'Jost'),sans-serif;font-weight:500;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:inherit}.ds-header nav a{padding-block:8px;background:linear-gradient(currentColor,currentColor) left calc(100% - 2px)/0 1px no-repeat;transition:background-size .6s cubic-bezier(0.22, 1, 0.36, 1)}.ds-header nav a:hover,.ds-header nav a[aria-current=page]{background-size:100% 1px}.ds-reserve{display:inline-flex;align-items:center;min-height:44px;padding:0 1.5em;border:1px solid #b8955a;border-radius:2px}.ds-header a:focus-visible{outline:1.5px solid #b8955a;outline-offset:4px}"
+    },
+    {
+      "name": "Gallery Print",
+      "kind": "card",
+      "refersTo": "print",
+      "description": "The keepsake: white-bordered photo, slight tilt, pinned one-line tag. Gallery and its previews only.",
+      "html": "<div class=\"ds-ground\"><figure class=\"ds-print\"><div class=\"ds-frame\"></div><figcaption><span class=\"ds-tag\">Sunset through the palms</span></figcaption></figure></div>",
+      "css": ".ds-ground{background:#e9e1d3;padding:40px}.ds-print{position:relative;margin:0;width:240px;background:#fffdf9;padding:10px;transform:rotate(-.8deg);box-shadow:0 1px 2px rgb(24 32 58 / .08),0 18px 34px -20px rgb(24 32 58 / .4);transition:transform .9s cubic-bezier(0.22, 1, 0.36, 1),box-shadow .9s cubic-bezier(0.22, 1, 0.36, 1)}.ds-print:hover{transform:translateY(-4px) rotate(0deg);box-shadow:0 1px 2px rgb(24 32 58 / .08),0 26px 44px -22px rgb(24 32 58 / .5)}.ds-frame{aspect-ratio:4/5;background:linear-gradient(180deg,#d9b98a,#8a6f4f 60%,#3b3a3a)}.ds-print figcaption{position:absolute;left:-6px;right:16px;bottom:16px}.ds-tag{position:relative;display:inline-block;white-space:nowrap;padding:.55em 1em .5em;background:#fffdf9;color:#18203a;font-family:var(--font-text,'Jost'),sans-serif;font-weight:500;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.2;transform:rotate(-1.2deg);box-shadow:0 4px 10px -4px rgb(24 32 58 / .35)}.ds-tag::before{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fbf1d8 0 14%,#d6b47a 32%,#a07c42 64%,#6f5428 100%);box-shadow:1px 3px 3px -1px rgb(24 32 58 / .45),inset -1px -1px 1px rgb(0 0 0 / .2)}"
+    },
+    {
+      "name": "Motion Toggle",
+      "kind": "button",
+      "refersTo": "motion-toggle",
+      "description": "Pause/Play on every looping video.",
+      "html": "<div class=\"ds-dark\"><button type=\"button\" class=\"ds-motion\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg><span>Pause</span></button></div>",
+      "css": ".ds-dark{background:#18203a;padding:32px}.ds-motion{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid rgb(255 253 249 / .5);border-radius:2px;background:rgb(16 22 40 / .35);color:#fffdf9;font:500 .68rem/1 var(--font-text,'Jost'),sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);transition:background-color .4s cubic-bezier(0.22, 1, 0.36, 1)}.ds-motion:hover{background:rgb(16 22 40 / .6)}.ds-motion:focus-visible{outline:1.5px solid #b8955a;outline-offset:4px}"
+    },
+    {
+      "name": "Facility Row",
+      "kind": "custom",
+      "description": "Definition-list row on a gold hairline: Caslon name, Driftwood details. Replaces icon cards.",
+      "html": "<dl class=\"ds-fac\"><div><dt>Kitchenette</dt><dd>Fully equipped</dd><dd>Refrigerator and stove</dd></div></dl>",
+      "css": ".ds-fac{margin:0;background:#f3ede3;padding:24px}.ds-fac>div{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:4px 24px;padding-block:26px;border-top:1px solid rgb(184 149 90 / .45)}.ds-fac dt{grid-row:span 3;font-family:var(--font-display,'Libre Caslon Display'),serif;font-size:1.45rem;line-height:1.3;color:#1f2433}.ds-fac dd{margin:0;color:#5b5446;font-family:var(--font-text,'Jost'),sans-serif;line-height:1.75}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Arriving at a Private Villa by the Sea",
+    "overview": "The site is a slow walk from the surf to the door. Every page opens on a full-bleed moving or still image of the place under a soft navy veil, with a Caslon title set low and left; below it the page settles onto warm sand and shell grounds, wide margins and long, quiet paragraphs. Deep-sea navy closes the walk in bands for film and for the reservation, and the logo's muted gold appears only as a thread: hairlines, small caps, outlines and the hover of the main button. Density is low on purpose. Sections breathe on a 96 to 176px vertical rhythm and photographs are allowed to be large.\n\nThe world was pinned by the user as quiet coastal luxury, measured against Aman and Six Senses, and it replaces a rejected hand-painted signboard direction that read as loud and not luxurious. What survived from that earlier direction is the one thing the user liked: the gallery print, a white-bordered photograph with a small pinned label. Here it is a keepsake object inside a calm system, not the voice of the whole site.\n\nPhotographs and films carry the drama; the interface stays still. Every photo passes through one warm, slightly desaturated grade so the resort's phone shots and the borrowed area photos read as one set. There is exactly one scroll-driven entrance (the home drone film), page titles rise once on first paint, and every looping video can be paused.",
+    "keyCharacteristics": [
+      "Full-bleed, veiled opening image on every page; Caslon title low left.",
+      "Sand, shell and sand-deep light grounds; navy for film bands, the reserve band and the footer.",
+      "Gold as a thread, never a field.",
+      "Libre Caslon Display for headings at one weight; Jost for text and wide-tracked small caps.",
+      "One warm photo grade across all imagery.",
+      "Motion is rare, slow (0.5 to 1.6s) and on a single expo-out curve.",
+      "The pinned white print is reserved for the Gallery and its previews."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Thread Rule",
+        "body": "Gold is a thread, never a field: hairlines, outlines, small caps, icons and one hover fill. No gold section grounds, no gold headings. Set gold text with gold-text on light grounds and gold-light on navy; logo gold itself never carries text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Shores Rule",
+        "body": "Light pages alternate sand, shell and sand-deep section by section; navy is reserved for the film band, the closing reserve band and the footer. Pages never open on a flat colour field; they open on the place.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Cut Rule",
+        "body": "Caslon ships at one weight. Hierarchy comes from size and leading, never bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heading Leads Rule",
+        "body": "Nothing sits above a heading. Small-caps location lines sit beneath the heading or name they qualify.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Only Rule",
+        "body": "If it is not a piece of paper, it does not cast a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every page on the place itself: a full-bleed graded photo or film under the navy veil, title low left.",
+      "**Do** run every photograph through the warm grade in the photo pipeline (saturation 0.88, blue 0.93, lift 8 for the resort's own; saturation 0.6, blue 0.86, lift 14 for borrowed area photos) and credit borrowed photos on the page.",
+      "**Do** keep the gallery print (white border, one-line tag, brass pin) for the Gallery page and previews of it: the home \"A look around\" strip and film prints in gallery-style sections.",
+      "**Do** give every looping video a Pause/Play toggle, and leave it paused under reduced motion until the visitor presses Play.",
+      "**Do** keep motion slow and on the one curve, cubic-bezier(0.22, 1, 0.36, 1): 0.5s for controls, 0.9s for prints, 1.3 to 1.6s for entrances and image drift (scale 1.03 on hover).",
+      "**Do** set gold text in gold-text on light grounds and gold-light on navy.",
+      "**Do** separate list items with 1px hairlines, not boxes."
+    ],
+    "donts": [
+      "**Don't** add a second scroll-driven entrance; the home drone film is the only one. Other sections are simply there.",
+      "**Don't** build icon-card grids, sliders, badges or rating stars; facilities and places are lists and photographs.",
+      "**Don't** put an eyebrow or kicker above a heading.",
+      "**Don't** use loud colour: no saturated accents, no gold or coloured section fields, no ungraded photo beside graded ones.",
+      "**Don't** use the print, the pin or the tilt outside the gallery and its previews; elsewhere photos are plain or full bleed.",
+      "**Don't** cast shadows from anything that is not paper, and never use hard or offset shadows.",
+      "**Don't** bold Libre Caslon Display or set headings in Jost."
+    ]
+  }
+}
