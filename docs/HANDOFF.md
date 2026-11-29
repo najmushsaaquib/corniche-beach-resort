@@ -20,8 +20,11 @@ The redesign of cornichebeachresort.com, a small seaside holiday home on Muzhapp
   Then open http://localhost:4321. Use `serve`, never `python3 -m http.server`: Python answers `/about` with a permanent redirect to `/about/` (the export has an `about/` folder), and browsers cache that redirect.
 - **Review deploy:** resort.najmushsaaquib.com, on Openship (home-vps). Deploy only after the user approves a local preview:
   ```sh
-  ~/.local/bin/openship --local deploy --project proj_J2JGFqqAv-tTI-ot --branch main --env production --watch
+  ssh home-vps '~/.local/bin/openship --local deploy --project proj_J2JGFqqAv-tTI-ot --branch main --env production --watch'
   ```
+  The CLI lives on the server, not the laptop. A deploy takes about 3 to 4 minutes, the same
+  as najmushsaaquib.com: about a minute of `bun install`, about 30 s of `next build`, and about a minute
+  packing the image. It takes about 1.5 minutes longer when the server has to pull the `node:22` image again.
   Production is still on commit `7c639a0`. Everything since is on the branch `redesign-merge` and is not deployed.
 
 ## Working rules (from the user, non-negotiable)
