@@ -16,6 +16,6 @@ describe('reviews', () => {
   it.each(REVIEWS.map((r) => [r.name, r.quote] as const))('%s splits without losing a character', (_, quote) => {
     const [lead, rest] = splitLead(quote);
     expect(rest ? `${lead} ${rest}` : lead).toBe(quote);
-    expect(lead.length).toBeLessThan(100);
+    expect(lead.length).toBeLessThan(80);
   });
 });

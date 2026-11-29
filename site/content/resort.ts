@@ -313,11 +313,12 @@ export function credits(): Photo[] {
 }
 
 /** The four facts on the hero's glass strip: what a family checks first. */
-export const QUICK_FACTS: { label: string; icon: FacilityIcon }[] = [
-  { label: 'In front of the drive-in beach', icon: 'waves' },
-  { label: 'Sea-view, air-conditioned rooms', icon: 'snowflake' },
-  { label: 'Asian and halal breakfast', icon: 'utensils' },
-  { label: 'Free WiFi and parking', icon: 'wifi' },
+/** The hero's facts; `short` is the phone's wording, the same fact in fewer words. */
+export const QUICK_FACTS: { label: string; short: string; icon: FacilityIcon }[] = [
+  { label: 'In front of the drive-in beach', short: 'Facing the beach', icon: 'waves' },
+  { label: 'Sea-view, air-conditioned rooms', short: 'Sea-view AC rooms', icon: 'snowflake' },
+  { label: 'Asian and halal breakfast', short: 'Halal breakfast', icon: 'utensils' },
+  { label: 'Free WiFi and parking', short: 'Free WiFi, parking', icon: 'wifi' },
 ];
 
 /** Home, second screen: the house itself, as a wall of pinned prints. */
@@ -330,10 +331,9 @@ export const GLANCE = {
 export type TourIcon = 'bed' | 'cooking' | 'sofa' | 'trees';
 
 /** Home and Stay: the house room by room, one tab per part of it. */
-export const TOUR: { key: string; title: string; heading: string; text: string; icon: TourIcon; photos: PhotoId[] }[] = [
+export const TOUR: { key: string; title: string; text: string; icon: TourIcon; photos: PhotoId[] }[] = [
   {
     key: 'bedrooms',
-    heading: 'Bedrooms that look out to sea',
     title: 'Bedrooms',
     text: 'Air-conditioned, with a seating and/or dining area. Watch the sea through your room window.',
     icon: 'bed',
@@ -341,7 +341,6 @@ export const TOUR: { key: string; title: string; heading: string; text: string; 
   },
   {
     key: 'kitchen',
-    heading: 'A kitchen of your own',
     title: 'Kitchenette',
     text: 'A fully equipped kitchenette in every unit, so you can cook your own meals. Asian and halal breakfast is served each morning.',
     icon: 'cooking',
@@ -349,7 +348,6 @@ export const TOUR: { key: string; title: string; heading: string; text: string; 
   },
   {
     key: 'terraces',
-    heading: 'A swing on the balcony',
     title: 'Balcony and terrace',
     text: 'A balcony swing and a sit-out terrace, open to the palms and the sea.',
     icon: 'sofa',
@@ -357,7 +355,6 @@ export const TOUR: { key: string; title: string; heading: string; text: string; 
   },
   {
     key: 'garden',
-    heading: 'A garden under the palms',
     title: 'Garden and grounds',
     text: 'A lawn with a thatched gazebo and garden swing, lit up at night, and large private parking, free of charge.',
     icon: 'trees',

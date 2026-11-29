@@ -7,13 +7,16 @@ import { MotionToggle, userPaused } from './MotionToggle';
 /**
  * One of the resort's films. It plays silently while on screen and pauses when it leaves
  * (unless the visitor paused it); with reduced motion it waits for the visitor to press play.
- * The files are small (640 px wide), so the film is shown at a modest size, never stretched.
+ * print: mounted like a gallery print. plain: on its own with a gold hairline.
+ * bare: the screen alone, for a page that sets its own caption over it.
  */
 export function Film({
   film,
+  variant = 'print',
   className,
 }: {
   film: FilmData;
+  variant?: 'print' | 'plain' | 'bare';
   className?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -33,7 +36,7 @@ export function Film({
   }, []);
 
   return (
-    <figure className={['film', className].filter(Boolean).join(' ')}>
+    <figure className={[variant === 'print' ? 'print print--film' : `film film--${variant}`, className].filter(Boolean).join(' ')}>
       <div className="film__screen">
         <video
           ref={ref}
@@ -47,7 +50,9 @@ export function Film({
         />
         <MotionToggle video={ref} className="film__toggle" />
       </div>
-      <figcaption>{film.title}</figcaption>
+      {variant !== 'bare' && (
+        <figcaption>{variant === 'print' ? <span className="tag">{film.title}</span> : film.title}</figcaption>
+      )}
     </figure>
   );
 }

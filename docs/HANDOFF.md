@@ -1,6 +1,6 @@
 # Handoff: Corniche Beach Resort redesign
 
-Last updated 2026-11-29. Read this first, then `PRODUCT.md`, then `reports/Luxury resort website design patterns.md`.
+Last updated 2026-11-29 (evening). Read this first, then `PRODUCT.md`, then `reports/Luxury resort website design patterns.md`.
 
 ## What this is
 
@@ -17,7 +17,7 @@ The redesign of cornichebeachresort.com, a small seaside holiday home on Muzhapp
   ```sh
   cd site && bun run build && bunx serve out -l 4321
   ```
-  Then open http://localhost:4321.
+  Then open http://localhost:4321. Use `serve`, never `python3 -m http.server`: Python answers `/about` with a permanent redirect to `/about/` (the export has an `about/` folder), and browsers cache that redirect.
 - **Review deploy:** resort.najmushsaaquib.com, on Openship (home-vps). Deploy only after the user approves a local preview:
   ```sh
   ~/.local/bin/openship --local deploy --project proj_J2JGFqqAv-tTI-ot --branch main --env production --watch
@@ -26,7 +26,7 @@ The redesign of cornichebeachresort.com, a small seaside holiday home on Muzhapp
 
 ## Working rules (from the user, non-negotiable)
 
-1. **Preview locally and ask before production.** Show http://localhost:4321, plus phone screenshots, and wait for an OK.
+1. **Preview on a live port, not screenshots.** The user checks http://localhost:4321 in their browser's phone mode. Don't hand them screenshot file paths; take screenshots only to check your own work. Before starting a preview, stop stale preview servers from earlier sessions.
 2. **Commit and push only when asked.** Never deploy without approval.
 3. **Reuse before writing.** Look first in the user's repos (`../najmushsaaquib.com`, `../mihrab-ummah`), then in open source (MIT/OFL). If you write something from scratch, say so.
 4. **Video.** Don't download, create, render or play video, including headless playback, until the user says yes. When you ask, describe:
@@ -36,88 +36,107 @@ The redesign of cornichebeachresort.com, a small seaside holiday home on Muzhapp
 5. **Facts.**
    - Don't invent rates, room counts, timings or the host's name.
    - Guest reviews stay word for word, typos included.
-6. **Taste.**
-   - Subtle, calm, warm, premium.
-   - Effects in a few places, never everywhere.
+6. **Taste.** The user is visual first.
+   - Subtle, calm, warm, premium. Effects in a few places, never everywhere.
    - Phone first: most visitors are on phones.
+   - Eloquent, warm, welcoming wording: more meaning in fewer words.
+   - Use the screen well: open space, but nothing oversized and nothing crammed.
+   - Symmetry where things sit side by side (e.g. the reviews).
 
-## Design decisions so far
+## Where the design stands (2026-11-29)
 
-- **Approved type:**
-  - Newsreader (display, variable opsz/wght) and Source Sans 3 (text).
-  - Self-hosted woff2 files in `site/app/fonts/`, OFL.
-  - Rejected earlier: Bodoni Moda + Jost.
+The user saw the Newsreader / paper / laterite "merge pass" (commit `8944198`), found it dull, and asked to go back to the live look (`7c639a0`) and improve on that. That is what's on the branch now.
+
+- **Type:** Bodoni Moda (display) and Jost (text), self-hosted in `site/app/fonts/` (OFL). The user compared five faces on a live picker and chose Bodoni Moda. Headings use the "play": white or dusk roman plus a gold italic turn of phrase (e.g. "Corniche *Beach Resort*").
 - **Palette (`site/app/globals.css`):**
 
   | Token | Value |
   |---|---|
-  | paper | `#f7f3ec` |
-  | sand | `#efe8dc` |
-  | ink | `#2b2723` |
-  | accent (laterite) | `#9b5a3a` |
-  | accent-ink | `#87492c` |
+  | sand | `#f3e9d8` |
+  | sand-deep | `#e9dbc3` |
+  | shell | `#fbf6ee` |
+  | dusk (warm chocolate) | `#33241c` |
+  | gold | `#b8955a` |
+  | gold-text | `#6e5020` |
+  | gold-light | `#e2c48f` |
+  | navy (logo only) | `#18203a` |
 
-- **Photos are the story.**
-  - Loose, slightly tilted, overlapping prints with white borders.
-  - Each print has a pinned italic label: `.print` and `.tag` in `site/styles/site.css`, from `components/Collage.tsx` and `components/Photo.tsx`.
-  - The user explicitly wants "some flaws", not symmetric grids.
-- **Grain:** only a tint (`.grain`, `public/textures/grain.svg`), on the house section and the plan band. Never site-wide; the user called the all-over grain "absurd".
-- **Blur for depth:**
-  - `.glow`: one photo blurred behind each collage.
-  - `.plan__wash`: a blurred sunset behind the closing band.
-- **Drying line (`components/Hanger.tsx`, `lib/line.ts`):**
-  - Photos pegged to a string. Drag the strip and each print swings on its own spring; it rests at the gutter edge.
-  - The user likes it. Written from scratch, because the 21st.dev reference publishes no source.
-- **Booking:**
-  - "Ask about dates" on WhatsApp, with a pre-filled message, plus "Call".
-  - A WhatsApp/Call dock on phones.
+- **Grain:** a faint tint only where sand belongs. The `.grain` class and `public/textures/grain-soft.svg` are used on:
+  - the Muzhappilangad beach section on Explore
+  - the beaches section on Home (`.prime`)
+  - the closing band (`.reserve`)
 
-## Next: the MVP the user asked for (2026-11-29)
+  Films also keep a light film grain over the picture. The grain was removed everywhere else; the user dislikes it all over.
+- **Header:** the logo and name at the top. A frosted pane (on `::before`) fades in on scroll, with a soft layered shadow. Keep `-webkit-backdrop-filter` written before `backdrop-filter`, or the compiler drops the unprefixed one.
+- **Phone menu (`components/Menu.tsx`):** three distinct layers:
+  - **Top:** the bar, on lighter shell with a gold hairline.
+  - **Middle:** a welcome line, the pages in large Bodoni, and the house at dusk as a pinned print.
+  - **Bottom:** the address on a sand-deep band.
 
-Do these in order. Show each group locally before moving on.
+  The current page is gold italic with a gold dot and underline; the other pages are in full ink. Pathnames are normalised so `/about` and `/about/` both match.
+- **Dock:** WhatsApp and Call sit at the very bottom on phones, after the hero and while the menu is open.
+- **Hero (phones):** "Ask about dates" and a square Call button share one row. Below them, a trimmed glass table holds four short facts (`QUICK_FACTS[].short`).
+- **Room tabs (`components/RoomTour.tsx`):**
+  - Paper tiles with weight and layered shadows; the chosen tab is dusk with a gold rule.
+  - The row's edges fade on phones wherever there's more to scroll.
+  - Animated icons (`components/TourIcon.tsx`): the bed is made, the pot lid lifts, the sofa assembles, the trees sway. Ported from lucide-animated (MIT); they play when a tab is chosen or hovered.
+- **Drying line on phones (`components/DryingLine.tsx`, `lib/line.ts`):**
+  - Below 900px, `Hanger.tsx` swaps each print group for a spring-physics line.
+  - The strip drags and coasts, then settles with one print whole in the centre. Its neighbours peek in, slightly smaller and lighter, and the strip's edges fade (no blur).
+  - Each print swings on its own spring. Desktop keeps the live grids.
+- **Reviews:** three columns sharing rows (subgrid), so the leads, the texts and the names line up.
+- **Footer:** compact, on dusk.
+  - Three small prints across the top edge.
+  - One row: brand, Find us, Talk to us, pages.
+  - The current page is lit with a gold dot and underline (`components/FooterNav.tsx`).
+- **Wording:** "Plan your stay" (header, Contact), "Ask about dates" / "Call …", and "We'd love to *welcome you*" on the closing band. The WhatsApp message opens with blank lines for Dates and Number of guests.
+- **Taps:** no blue tap highlight; focus rings show for the keyboard only. A tap on a link to the current page glides to the top (`components/BackToTop.tsx`).
 
-1. **Frosted-glass header with a soft shadow.**
-   - **Bug:** page text shows through the header on phones (screenshot: the footer page, with the "Corniche Beach Resort… Drive-in Beach" text behind the bar).
-   - **Fix:** a real frost: translucent paper, `backdrop-filter: blur(16–20px) saturate(1.4)`, a hairline and a soft layered shadow.
-   - Applies to the scrolled and open states, in `site/styles/site.css` around `.header.is-scrolled`.
-2. **Richer phone menu.** It is currently a bare list on blank paper. Use the space:
-   - a photo (e.g. house at dusk)
-   - the big links, staggered in with motion
-   - WhatsApp and Call buttons
-   - the address with a Maps link
-   - a short welcome line
-3. **Richer footer.** It is currently plain columns. Make it a finished, premium close:
-   - a photo strip or a blurred photo band
-   - the brand, a large "Plan your stay" call to action, contact details, the map link and the nav
-   - better use of width on desktop and rhythm on phones
-4. **Lightbox: tap any photo to see it big.**
-   - Must have, especially on phones: swipe between photos, pinch-zoom, close by swipe-down or Esc, keyboard and focus trap, captions.
-   - Covers collages, prints, the gallery mosaic and the drying line.
-   - Reuse a proven library rather than writing one. Strong candidates:
-     - **PhotoSwipe v5 (MIT):** best phone gestures, framework-free.
-     - **yet-another-react-lightbox (MIT).**
-   - Serve the larger image size in the lightbox.
-5. **Hero sea video in HD.**
-   - Replace the blurry sea loop with a free-licence HD sea clip (Pexels or Coverr licence, no attribution needed but record it in the credits). A slow, calm loop, with a poster image.
-   - Encode H.264 + WebM at about 1080p, a few MB.
-   - **Ask the user first, per rule 4.**
-   - Honesty: it won't be Muzhappilangad. Use it as sea texture only; the resort's own drone film (`FILMS.seaToDoor`) stays as the real place.
-6. **Knockout text: the background fills the letters.**
-   - `background-clip: text`, or an SVG mask, so the sea video or photo shows through one large word, e.g. "Corniche" in the hero, or the breather line.
-   - Once only, on one word.
-   - Keep a readable fallback for `prefers-reduced-motion` and for browsers without support, and keep the accessible text real (not an image).
-7. **Calmer landing motion with Framer Motion (`motion/react`).**
-   - One slow, staged arrival: the photo settles (slight scale from 1.04 to 1), then the label, the title and the buttons fade up in turn.
-   - Gentle spring-based reveals on scroll for prints, with tilt kept: the CSS `translate` reveal is already in place, so prints keep `rotate`.
-   - Respect `useReducedMotion`. Nothing bouncy, nothing that loops.
-8. **One extra colour, subtly.**
-   - A soft sea-glass teal (start around `#6f9a96`; tune it), used only as a blurred wash or glow in one or two places: the hero shade, behind the reviews, or in the footer band.
-   - Never on text or buttons. Laterite stays the only accent for UI.
+## Next session: do these in order
+
+### 1. Tap to enlarge: a proper photo viewer (phone first)
+
+- **Scope:** tap any photo to see it big: the drying-line prints first, then collages, the gallery grid, the room tour, Explore and the footer prints.
+- **Gestures:** swipe between photos, pinch-zoom, swipe down or Esc to close, keyboard, focus trap, captions (the photo's label, plus its credit when it has one).
+- **Images:** serve the largest file for each photo (`photoSource(id).srcSet`).
+- **Reuse a proven library:** PhotoSwipe v5 (MIT, best phone gestures) or yet-another-react-lightbox (MIT). Don't write one.
+- **Style it in the site's language:**
+  - a dusk backdrop
+  - the photo in a thin white print border
+  - the label in Bodoni italic
+  - gold-light controls
+  - calm fades, with reduced motion respected
+- **Taps vs drags:** a tap opens the viewer; a drag must still move the line without opening it.
+
+### 2. Sharper films, with a light fallback for weaker phones (ask first: rule 4)
+
+- **Current files (`site/public/video/`):**
+  - `hero-1600.mp4` (3.4 MB) and `hero-960.mp4` (1.3 MB), from `reference/videos/cbr.mp4`: a 1080p, 15 s drone shot of waves.
+  - `sea-to-door.mp4` and `balcony.mp4` (about 1 MB each), from 360p originals in `reference/videos/`.
+- **The user's ask:** sharper, HD versions that stay close to today's footage, without heavy pages.
+- **Realistic answer:**
+  - The hero comes from a 1080p source, so a better encode can sharpen it: H.264 plus AV1 or WebM at 1080p and 720p.
+  - The two 360p resort films can't truly become HD. Upscaling only softens them. Options:
+    - get the owners' original files
+    - find free-licence (Pexels or Coverr) HD clips of similar scenes, as sea texture only, never claimed as the resort
+    - AI upscaling, with honest caveats
+- **Delivery:**
+  - pick a file by screen and connection (`matchMedia`, `navigator.connection.saveData` / `effectiveType`)
+  - keep a poster image
+  - pause off-screen
+  - reduced motion and Save-Data get the still image
+- **Before downloading or encoding anything,** tell the user the clips, licences, tools (ffmpeg), time and CPU, and wait for a yes.
+- **Open question for the user:** "green everywhere" on the live site most likely means the teal cast of the hero sea film. Confirm, and grade the new encode warmer if so.
+
+### 3. The rest of the original list
+
+1. Knockout text: the sea showing through one big word ("Corniche"), once only, with a readable fallback.
+2. A calm, staged landing animation with `motion/react`; reduced motion respected.
+3. One soft sea-glass teal (start around `#6f9a96`), used only as a blurred wash in one or two places. Never on text or buttons.
 
 ## Also pending
 
-- `DESIGN.md` at the repo root is stale: it still describes the old navy/gold Caslon look. Regenerate it from the current code once the MVP above is approved.
-- Header quirk: the brand is a wordmark only; `public/photos/logo.png` appears only in the footer.
+- `DESIGN.md` at the repo root is stale. Regenerate it from the code once the user approves the look.
 - **Owner questions.** Don't guess; ask the user:
   - "Getaway" or "Gateway"
   - the spelling "Dom Francisco"
@@ -128,21 +147,22 @@ Do these in order. Show each group locally before moving on.
   - a "from" price
   - house rules
   - whether to keep "considered" in the claim about the longest drive-in beach in Asia
+- Check that production serves `/about` without redirecting to `/about/`.
 
 ## Map of the code
 
 | Path | What |
 |---|---|
-| `site/app/page.tsx` | Home, in order: hero, welcome collage, house (Spaces), breather, film + places, reviews, drying line, plan band |
+| `site/app/page.tsx` | Home: hero (film, facts), at a glance, room tour, from the surf / around the resort, reviews, a look around, closing band |
 | `site/app/{about,stay,gallery,explore,contact}/page.tsx` | Inner pages, each opening with `PageHeader` |
-| `site/components/Blocks.tsx` | PageHeader, ReserveButtons, PlanStay, Reviews (`splitLead`), FacilityList, Footer |
-| `site/components/Header.tsx` | Header, phone menu, phone dock |
-| `site/components/Collage.tsx`, `Photo.tsx` | Tilted, pinned prints and the layouts for 3, 4 or 5 prints |
-| `site/components/Spaces.tsx` | Rooms of the house: text plus a three-print collage with a glow |
-| `site/components/Hanger.tsx`, `site/lib/line.ts` | Drying line with spring physics |
-| `site/components/HeroVideo.tsx`, `Film.tsx` | Hero loop, films shown as prints |
-| `site/components/Reveal.tsx` | Scroll fade-in (adds `.is-in`) |
-| `site/app/globals.css` | Tokens, type, buttons, reveal |
+| `site/components/Blocks.tsx` | PageHeader, ReserveButtons, ReserveBand, QuickFacts, Reviews, FacilityList, Footer |
+| `site/components/Header.tsx`, `Menu.tsx` | Header, phone menu, dock |
+| `site/components/FooterNav.tsx`, `BackToTop.tsx` | Footer pages with the current one lit; same-page link → top |
+| `site/components/RoomTour.tsx`, `TourIcon.tsx` | Room tabs and their animated icons |
+| `site/components/Hanger.tsx`, `DryingLine.tsx`, `site/lib/line.ts` | Print groups: desktop layouts, phone drying line with spring physics |
+| `site/components/Collage.tsx`, `Photo.tsx` | Tilted, pinned prints |
+| `site/components/HeroVideo.tsx`, `Film.tsx`, `MotionToggle.tsx` | Hero loop, films shown as prints |
+| `site/app/globals.css` | Tokens, type, buttons, glass |
 | `site/styles/site.css` | Everything else, by section |
 | `site/content/resort.ts` | All content |
-| `reports/`, `research_notes/` | Research on luxury resort sites: structure, galleries, type, motion, video, reviews |
+| `reports/`, `research_notes/` | Research on luxury resort sites |

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { GettingHere, PageHeader, ReserveButtons } from '@/components/Blocks';
 import { Reveal } from '@/components/Reveal';
 import { CONTACT } from '@/content/resort';
@@ -9,7 +10,6 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        label="Contact"
         title="Plan your stay"
         intro="Message us on WhatsApp or call. Tell us your dates and how many of you are coming."
         photo="sea-dusk"
@@ -18,36 +18,40 @@ export default function Contact() {
       <section className="section">
         <div className="wrap split contact">
           <Reveal className="split__text">
-            <p className="label">Advance reservations</p>
             <h2 className="h2">The quickest way is WhatsApp</h2>
-            <p>Your message opens with space for your dates and the number of guests, so we can answer straight away.</p>
-            <ReserveButtons />
+            <p className="lede lede--ink">
+              Your message opens with space for your dates and the number of guests, so we can
+              answer straight away.
+            </p>
+            <ReserveButtons tone="light" />
+            <h3 className="h3">Getting here</h3>
+            <GettingHere />
           </Reveal>
-          <Reveal delay={150}>
+          <Reveal delay={120}>
             <address className="card">
-              <div>
-                <p className="label">Address</p>
-                <p>
+              <p className="card__name">{CONTACT.name}</p>
+              <p className="card__row">
+                <MapPin size={20} strokeWidth={1.25} aria-hidden="true" />
+                <span>
                   {CONTACT.addressLines[0]}
                   <br />
                   {CONTACT.addressLines[1]}
-                </p>
-                <a className="textlink" href={CONTACT.map} target="_blank" rel="noopener">
-                  Open in Google Maps
+                </span>
+              </p>
+              <p className="card__row">
+                <Phone size={20} strokeWidth={1.25} aria-hidden="true" />
+                <a href={CONTACT.tel}>{CONTACT.phoneDisplay}</a>
+              </p>
+              <p className="card__row">
+                <Mail size={20} strokeWidth={1.25} aria-hidden="true" />
+                <a href={`mailto:${CONTACT.email}`}>
+                  {CONTACT.email.split('@')[0]}@<wbr />
+                  {CONTACT.email.split('@')[1]}
                 </a>
-              </div>
-              <div>
-                <p className="label">Phone and email</p>
-                <p>
-                  <a href={CONTACT.tel}>{CONTACT.phoneDisplay}</a>
-                  <br />
-                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-                </p>
-              </div>
-              <div>
-                <p className="label">Getting here</p>
-                <GettingHere />
-              </div>
+              </p>
+              <a className="textlink" href={CONTACT.map} target="_blank" rel="noopener">
+                Open in Google Maps
+              </a>
             </address>
           </Reveal>
         </div>

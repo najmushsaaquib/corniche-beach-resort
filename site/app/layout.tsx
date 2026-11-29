@@ -1,23 +1,26 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Footer } from '@/components/Blocks';
+import { BackToTop } from '@/components/BackToTop';
 import { Header } from '@/components/Header';
 import './globals.css';
 import '@/styles/site.css';
 
-// Newsreader (Production Type) for headings: a soft, bookish serif with optical sizes, set at
-// regular weight. Source Sans 3 (Adobe) for text. Both SIL OFL 1.1; licences sit beside the
-// files in app/fonts.
+// Bodoni Moda (indestructible type*) for headings, with real bold and italic; Jost (also
+// indestructible type*) for text. Both SIL OFL 1.1; licences sit beside the files in app/fonts.
 const display = localFont({
   src: [
-    { path: './fonts/Newsreader-normal.woff2', weight: '200 800', style: 'normal' },
-    { path: './fonts/Newsreader-italic.woff2', weight: '200 800', style: 'italic' },
+    { path: './fonts/BodoniModa-normal-400_900.woff2', weight: '400 900', style: 'normal' },
+    { path: './fonts/BodoniModa-italic-400_900.woff2', weight: '400 900', style: 'italic' },
   ],
   variable: '--font-display',
   display: 'swap',
 });
 const text = localFont({
-  src: [{ path: './fonts/SourceSans3-normal.woff2', weight: '200 900', style: 'normal' }],
+  src: [
+    { path: './fonts/Jost-normal-300_600.woff2', weight: '300 600', style: 'normal' },
+    { path: './fonts/Jost-italic-300_500.woff2', weight: '300 500', style: 'italic' },
+  ],
   variable: '--font-text',
   display: 'swap',
 });
@@ -28,12 +31,12 @@ export const metadata: Metadata = {
     template: '%s · Corniche Beach Resort',
   },
   description:
-    'A calm seaside holiday home in front of Muzhappilangad Drive-in Beach, Kannur. Sea views, a garden and terrace, kitchenettes and halal breakfast. Reserve on WhatsApp.',
+    'A calm seaside holiday home in front of Muzhappilangad Drive-in Beach, Kannur. Sea views, a garden and terrace, kitchenettes and halal breakfast. Plan your stay on WhatsApp.',
   icons: { icon: '/photos/logo.png' },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f7f3ec',
+  themeColor: '#18203a',
   colorScheme: 'light',
 };
 
@@ -53,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

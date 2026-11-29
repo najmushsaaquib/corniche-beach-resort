@@ -1,22 +1,24 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Phone, X } from 'lucide-react';
 import { CONTACT, NAV } from '@/content/resort';
+import { Menu as MenuPanel } from './Menu';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 /**
- * Sits over each page's opening image in light type, then settles onto paper once the page
+ * Sits over each page's opening image in white, then settles onto frosted sand once the page
  * scrolls. On phones the links move into a full-screen menu, and once the opening image has
- * passed, a two-button bar (WhatsApp, Call) rests at the bottom of the screen.
+ * passed (or the menu is open), a two-button bar (WhatsApp, Call) rests at the bottom.
  */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [past, setPast] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  // The same page with or without a trailing slash (/about and /about/).
+  const pathname = usePathname().replace(/\/$/, '') || '/';
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,14 +30,46 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closedByKey = useRef(false);
+
+  // While the menu is open: Esc closes it, the page beneath can't scroll, focus moves to the
+  // menu panel and Tab stays inside the header and the dock. Closing with Esc returns focus to the toggle.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const toggle = toggleRef.current;
+    const focusables = () =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>('.header a[href], .header button, .dock a[href]'),
+      ).filter((el) => el.offsetParent !== null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closedByKey.current = true;
+        setOpen(false);
+      }
+      if (e.key !== 'Tab') return;
+      const all = focusables();
+      const first = all[0];
+      const last = all[all.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
     document.addEventListener('keydown', onKey);
     document.documentElement.classList.add('menu-open');
+    const t = window.setTimeout(() => headerRef.current?.querySelector<HTMLElement>('.menu')?.focus(), 60);
     return () => {
+      window.clearTimeout(t);
       document.removeEventListener('keydown', onKey);
       document.documentElement.classList.remove('menu-open');
+      // Back to the toggle only for the keyboard; after a tap, a ring there would only jar.
+      if (closedByKey.current) toggle?.focus({ preventScroll: true });
+      closedByKey.current = false;
     };
   }, [open]);
 
@@ -43,10 +77,14 @@ export function Header() {
 
   return (
     <>
-      <header className={`header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
+      <header
+        ref={headerRef}
+        className={`header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}
+      >
         <div className="header__bar">
           <Link className="header__brand" href="/" onClick={close}>
-            Corniche <span>Beach Resort</span>
+            <img src="/photos/logo.png" width={160} height={160} alt="" />
+            <span>Corniche Beach Resort</span>
           </Link>
 
           <nav className="header__nav" aria-label="Main">
@@ -61,15 +99,16 @@ export function Header() {
             </ul>
           </nav>
 
-          <a className="header__reserve" href={CONTACT.whatsapp} target="_blank" rel="noopener">
+          <a className="btn btn--line header__reserve" href={CONTACT.whatsapp} target="_blank" rel="noopener">
             Plan your stay
           </a>
 
           <button
+            ref={toggleRef}
             type="button"
             className="header__toggle"
             aria-expanded={open}
-            aria-controls="menu"
+            aria-controls={open ? 'menu' : undefined}
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((o) => !o)}
           >
@@ -77,28 +116,10 @@ export function Header() {
           </button>
         </div>
 
-        <div id="menu" className="menu" hidden={!open}>
-          <ul>
-            <li>
-              <Link href="/" onClick={close}>
-                Home
-              </Link>
-            </li>
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} onClick={close}>
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="menu__contact">
-            {CONTACT.addressLines[0]}, {CONTACT.addressLines[1]}
-          </p>
-        </div>
+        <MenuPanel open={open} pathname={pathname} onClose={close} />
       </header>
 
-      <nav className={`dock${past && !open ? ' is-shown' : ''}`} aria-label="Quick contact">
+      <nav className={`dock${past || open ? ' is-shown' : ''}${open ? ' is-over-menu' : ''}`} aria-label="Quick contact">
         <a href={CONTACT.whatsapp} target="_blank" rel="noopener">
           <WhatsAppIcon size={16} />
           WhatsApp

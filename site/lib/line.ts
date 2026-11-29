@@ -8,6 +8,7 @@ export const restingX = (k: number, edge: number, step: number) => edge - k * st
 
 /** The print to come to rest on after a fling: the projected landing spot, rounded and clamped. */
 export function landing(x: number, velocity: number, edge: number, step: number, count: number) {
-  const projected = x + velocity * 0.22;
+  // A flick coasts: project where the strip would drift to, as with friction.
+  const projected = x + velocity * 0.32;
   return Math.max(0, Math.min(count - 1, Math.round((edge - projected) / step)));
 }
