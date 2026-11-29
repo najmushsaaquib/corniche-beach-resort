@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Phone, X } from 'lucide-react';
 import { CONTACT, NAV } from '@/content/resort';
-import { DOCK_DWELL_MS, dockShown } from '@/lib/dock';
+import { dockDwell, dockShown } from '@/lib/dock';
 import { Menu as MenuPanel } from './Menu';
 import { WaveMenuIcon } from './WaveMenuIcon';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -14,7 +14,8 @@ import { WhatsAppIcon } from './WhatsAppIcon';
  * Sits over each page's opening image in white, then settles onto frosted sand once the page
  * scrolls. On phones the links move into a full-screen menu, and a two-button bar (WhatsApp,
  * Call) rises at the bottom once it's welcome: past the opening screen, after a few seconds'
- * stay; then it stays (lib/dock.ts). With the menu open it is always there.
+ * stay; then it stays (lib/dock.ts), stepping aside only while the hero's own buttons are on
+ * screen, so it never covers them. With the menu open it is always there.
  */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,9 +29,18 @@ export function Header() {
 
   useEffect(() => {
     const start = performance.now();
+    const waitMs = dockDwell();
     const pastHero = () => window.scrollY > window.innerHeight * 0.7;
     const check = () => {
-      if (dockShown({ menuOpen: false, risen: false, pastHero: pastHero(), dwellMs: performance.now() - start }))
+      if (
+        dockShown({
+          menuOpen: false,
+          risen: false,
+          pastHero: pastHero(),
+          dwellMs: performance.now() - start,
+          waitMs,
+        })
+      )
         setRisen(true);
     };
     const onScroll = () => {
@@ -38,7 +48,7 @@ export function Header() {
       check();
     };
     onScroll();
-    const dwell = window.setTimeout(check, DOCK_DWELL_MS);
+    const dwell = window.setTimeout(check, waitMs);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.clearTimeout(dwell);
@@ -46,7 +56,22 @@ export function Header() {
     };
   }, []);
 
-  const dock = open || risen;
+  // The hero has its own WhatsApp and Call buttons; while they are on screen the dock
+  // steps aside rather than cover them, and returns once they have scrolled away.
+  const [ctaInView, setCtaInView] = useState(false);
+  useEffect(() => {
+    const cta = document.querySelector('.hero__actions');
+    if (!cta) return;
+    const io = new IntersectionObserver(([entry]) => setCtaInView(entry.isIntersecting), {
+      // Count the buttons as "in view" a little before they reach the dock's band.
+      rootMargin: '0px 0px 64px 0px',
+    });
+    io.observe(cta);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  // Only the home page has a hero with buttons; elsewhere a stale "in view" never counts.
+  const dock = open || (risen && !(ctaInView && pathname === '/'));
 
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -80,7 +105,10 @@ export function Header() {
     };
     document.addEventListener('keydown', onKey);
     document.documentElement.classList.add('menu-open');
-    const t = window.setTimeout(() => headerRef.current?.querySelector<HTMLElement>('.menu')?.focus(), 60);
+    const t = window.setTimeout(
+      () => headerRef.current?.querySelector<HTMLElement>('.menu')?.focus(),
+      60,
+    );
     return () => {
       window.clearTimeout(t);
       document.removeEventListener('keydown', onKey);
@@ -117,7 +145,12 @@ export function Header() {
             </ul>
           </nav>
 
-          <a className="btn btn--line header__reserve" href={CONTACT.whatsapp} target="_blank" rel="noopener">
+          <a
+            className="btn btn--line header__reserve"
+            href={CONTACT.whatsapp}
+            target="_blank"
+            rel="noopener"
+          >
             Plan your stay
           </a>
 
