@@ -25,12 +25,14 @@ export default function Home() {
             Corniche <em>Beach Resort</em>
           </h1>
           <p className="lede enter enter--2">{HERO.line}</p>
-          <div className="enter enter--3">
-            <ReserveButtons />
-          </div>
         </div>
+        {/* Phones read the facts, then the two ways to reach us at the very bottom; wider
+            screens keep the buttons under the line and the facts beneath (CSS order). */}
         <div className="hero__facts wrap enter enter--3">
           <QuickFacts />
+        </div>
+        <div className="hero__actions wrap enter enter--3">
+          <ReserveButtons />
         </div>
       </section>
 

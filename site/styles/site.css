@@ -370,12 +370,20 @@
   z-index: 1;
   display: grid;
   gap: clamp(20px, 2.4vw, 32px);
+  padding-bottom: clamp(20px, 2.4vw, 32px);
+}
+
+.hero__actions {
+  position: relative;
+  z-index: 1;
   padding-bottom: clamp(28px, 4vh, 48px);
 }
 
+/* Wider screens: the buttons under the line, the facts beneath them. */
 .hero__facts {
   position: relative;
   z-index: 1;
+  order: 1;
   padding-bottom: clamp(24px, 4vh, 44px);
 }
 
@@ -1371,12 +1379,17 @@
 /* Phones: the facts sit low in a trimmed glass table with short words, so the sea keeps
    most of the screen. */
 @media (max-width: 599px) {
+  /* Phones: the facts first, then the buttons at the very bottom, within thumb's reach. */
   .hero__facts {
-    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    order: 0;
+    padding-bottom: 14px;
+  }
+  .hero__actions {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
   }
   .hero__text {
     gap: 18px;
-    padding-bottom: 22px;
+    padding-bottom: 20px;
   }
   /* The table, kept but trimmed: a glass pane of four cells, short words, fine rules. */
   .facts.glass {
@@ -2923,5 +2936,44 @@
     animation: none;
     stroke-dashoffset: 0;
     opacity: 0.5;
+  }
+}
+
+/* ---------- The menu button's waves (components/WaveMenuIcon.tsx) ---------- */
+
+/* Each ripple slides one wavelength (10 units) and loops; the three run out of step, the middle
+   a touch slower, like swell. They drift a few times as the page opens, then rest until the
+   button is hovered or pressed. */
+.wavemenu__line {
+  animation: wavemenu-drift 3.2s linear 3;
+}
+
+.wavemenu__line--2 {
+  animation-duration: 4s;
+  animation-delay: -1.1s;
+}
+
+.wavemenu__line--3 {
+  animation-delay: -0.7s;
+}
+
+.header__toggle:hover .wavemenu__line,
+.header__toggle:active .wavemenu__line,
+.header__toggle:focus-visible .wavemenu__line {
+  animation-iteration-count: infinite;
+}
+
+@keyframes wavemenu-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wavemenu__line {
+    animation: none;
   }
 }

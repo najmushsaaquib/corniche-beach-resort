@@ -3,32 +3,50 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Phone, X } from 'lucide-react';
+import { Phone, X } from 'lucide-react';
 import { CONTACT, NAV } from '@/content/resort';
+import { DOCK_DWELL_MS, dockShown } from '@/lib/dock';
 import { Menu as MenuPanel } from './Menu';
+import { WaveMenuIcon } from './WaveMenuIcon';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 /**
  * Sits over each page's opening image in white, then settles onto frosted sand once the page
- * scrolls. On phones the links move into a full-screen menu, and once the opening image has
- * passed (or the menu is open), a two-button bar (WhatsApp, Call) rests at the bottom.
+ * scrolls. On phones the links move into a full-screen menu, and a two-button bar (WhatsApp,
+ * Call) rises at the bottom once it's welcome: past the opening screen, after a few seconds'
+ * stay; then it stays (lib/dock.ts). With the menu open it is always there.
  */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [past, setPast] = useState(false);
   const [open, setOpen] = useState(false);
   // The same page with or without a trailing slash (/about and /about/).
   const pathname = usePathname().replace(/\/$/, '') || '/';
 
+  // The dock rises once the visitor is past the opening screen and has stayed a few
+  // seconds; from then on it stays for the rest of the visit.
+  const [risen, setRisen] = useState(false);
+
   useEffect(() => {
+    const start = performance.now();
+    const pastHero = () => window.scrollY > window.innerHeight * 0.7;
+    const check = () => {
+      if (dockShown({ menuOpen: false, risen: false, pastHero: pastHero(), dwellMs: performance.now() - start }))
+        setRisen(true);
+    };
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
-      setPast(window.scrollY > window.innerHeight * 0.7);
+      check();
     };
     onScroll();
+    const dwell = window.setTimeout(check, DOCK_DWELL_MS);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.clearTimeout(dwell);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
+
+  const dock = open || risen;
 
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -112,14 +130,18 @@ export function Header() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X size={24} strokeWidth={1.25} /> : <Menu size={24} strokeWidth={1.25} />}
+            {open ? <X size={24} strokeWidth={1.25} /> : <WaveMenuIcon />}
           </button>
         </div>
 
         <MenuPanel open={open} pathname={pathname} onClose={close} />
       </header>
 
-      <nav className={`dock${past || open ? ' is-shown' : ''}${open ? ' is-over-menu' : ''}`} aria-label="Quick contact">
+      <nav
+        className={`dock${dock ? ' is-shown' : ''}${open ? ' is-over-menu' : ''}`}
+        aria-label="Quick contact"
+        inert={!dock}
+      >
         <a href={CONTACT.whatsapp} target="_blank" rel="noopener">
           <WhatsAppIcon size={16} />
           WhatsApp
