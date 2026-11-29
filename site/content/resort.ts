@@ -1,3 +1,4 @@
+import type { HeroFiles } from '@/lib/film';
 /**
  * Everything the page says, in one place, kept apart from how it looks, so a second
  * visual direction can be built from the same content. Every fact here comes from the
@@ -129,9 +130,14 @@ export interface Film {
 
 /** The resort's own videos (reference/videos), compressed and muted for the web. */
 export const FILMS = {
+  // Waves from above, slowed to half speed from a 60 fps source, so still smooth. The phone
+  // held upright gets its own tall cut; lib/film.ts picks the file.
   hero: {
-    src: '/video/hero-1600.mp4',
-    srcSmall: '/video/hero-960.mp4',
+    files: {
+      tall: { av1: '/video/hero-tall.av1.mp4', h264: '/video/hero-tall.mp4' },
+      wide: { av1: '/video/hero-1080.av1.mp4', h264: '/video/hero-1080.mp4' },
+      wideSmall: { av1: '/video/hero-720.av1.mp4', h264: '/video/hero-720.mp4' },
+    },
     poster: '/video/hero-poster.webp',
   },
   seaToDoor: {
@@ -146,7 +152,7 @@ export const FILMS = {
     title: 'The balcony',
     description: 'A walk along the balcony, with the sea beyond the palms.',
   },
-} satisfies { hero: { src: string; srcSmall: string; poster: string }; seaToDoor: Film; balcony: Film };
+} satisfies { hero: { files: HeroFiles; poster: string }; seaToDoor: Film; balcony: Film };
 
 export const WELCOME = {
   heading: 'Experience tranquility',

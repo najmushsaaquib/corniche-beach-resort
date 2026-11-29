@@ -21,7 +21,7 @@ export function Hanger({
 }) {
   return (
     <>
-      <div className={['hanger', className].filter(Boolean).join(' ')} role="group" aria-label={label}>
+      <div className={['hanger', className].filter(Boolean).join(' ')} role="group" aria-label={label} data-zoom-group="">
         {children}
       </div>
       <div className="hanger__line">

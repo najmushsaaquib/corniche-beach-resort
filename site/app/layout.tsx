@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import { Footer } from '@/components/Blocks';
 import { BackToTop } from '@/components/BackToTop';
 import { Header } from '@/components/Header';
+import { PhotoViewer } from '@/components/PhotoViewer';
 import './globals.css';
 import '@/styles/site.css';
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <BackToTop />
+        <PhotoViewer />
       </body>
     </html>
   );

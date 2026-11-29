@@ -100,6 +100,7 @@ export default function Home() {
                     caption={false}
                     credit={false}
                     className="spot__photo"
+                    zoom={false}
                   />
                   <span className="spot__text">
                     <span className="spot__where">{p.where}</span>

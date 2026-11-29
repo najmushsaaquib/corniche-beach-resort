@@ -36,6 +36,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { photo as getPhoto, type PhotoId } from '@/content/resort';
 import { landing, restingX, sagAt } from '@/lib/line';
 import { photoSource } from '@/lib/photo';
+import { zoomLink } from '@/lib/viewer';
 
 /** Where the string sits below the top of the stage, in px. */
 const STRING_TOP = 30;
@@ -108,17 +109,19 @@ function Print({
     <li className="line__slot">
       <motion.figure className="line__print" style={{ y, rotate, scale, opacity }}>
         <span className="line__peg" aria-hidden="true" />
-        <img
-          src={src.small}
-          srcSet={src.srcSet}
-          sizes="(min-width: 760px) 300px, 66vw"
-          width={src.width}
-          height={src.height}
-          alt={p.alt}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-        />
+        <a className="zoom" {...zoomLink(id)} draggable={false}>
+          <img
+            src={src.small}
+            srcSet={src.srcSet}
+            sizes="(min-width: 760px) 300px, 66vw"
+            width={src.width}
+            height={src.height}
+            alt={p.alt}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
+        </a>
         <figcaption>{p.label}</figcaption>
       </motion.figure>
     </li>
@@ -140,6 +143,9 @@ export function DryingLine({ photos, label }: { photos: PhotoId[]; label: string
     step: useMotionValue(0),
     width: useMotionValue(0),
   };
+
+  // A drag must only move the line: a click that ends a drag never opens the viewer.
+  const dragged = useRef(false);
 
   const [at, setAt] = useState(0);
   const [bounds, setBounds] = useState({ left: 0, right: 0, edge: 0, step: 0 });
@@ -192,6 +198,19 @@ export function DryingLine({ photos, label }: { photos: PhotoId[]; label: string
     [bounds, photos.length, still, x],
   );
 
+  // When the viewer closes on another photo of this line, bring that print to the centre.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const settle = (event: Event) => {
+      const slot = (event.target as Element).closest('.line__slot');
+      const k = Array.from(track.children).indexOf(slot as Element);
+      if (k >= 0) go(k);
+    };
+    track.addEventListener('viewer:settle', settle);
+    return () => track.removeEventListener('viewer:settle', settle);
+  }, [go]);
+
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'ArrowRight') go(at + 1);
     else if (event.key === 'ArrowLeft') go(at - 1);
@@ -207,6 +226,7 @@ export function DryingLine({ photos, label }: { photos: PhotoId[]; label: string
       aria-label={label}
       tabIndex={0}
       onKeyDown={onKey}
+      data-zoom-group=""
     >
       <div ref={stageRef} className="line__stage">
         <svg className="line__string" aria-hidden="true">
@@ -220,7 +240,18 @@ export function DryingLine({ photos, label }: { photos: PhotoId[]; label: string
           dragConstraints={{ left: bounds.left, right: bounds.right }}
           dragElastic={0.14}
           dragMomentum={false}
-          onDragStart={() => !still && restingSag.set(restingSag.get() * 1.7)}
+          onPointerDownCapture={() => {
+            dragged.current = false;
+          }}
+          onClickCapture={(event) => {
+            if (!dragged.current) return;
+            event.preventDefault();
+            event.stopPropagation();
+          }}
+          onDragStart={() => {
+            dragged.current = true;
+            if (!still) restingSag.set(restingSag.get() * 1.7);
+          }}
           onDragEnd={(_, info) => {
             if (!still) restingSag.set(restingSag.get() / 1.7);
             go(landing(x.get(), info.velocity.x, bounds.edge, bounds.step, photos.length), info.velocity.x);

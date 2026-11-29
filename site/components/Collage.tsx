@@ -9,7 +9,7 @@ import { Reveal } from './Reveal';
  */
 export function Collage({ photos, className }: { photos: PhotoId[]; className?: string }) {
   return (
-    <div className={['collage', className].filter(Boolean).join(' ')}>
+    <div className={['collage', className].filter(Boolean).join(' ')} data-zoom-group="">
       {photos.map((id, i) => (
         <Reveal key={id} delay={i * 90} className={`collage__item collage__item--${i}`}>
           <Photo

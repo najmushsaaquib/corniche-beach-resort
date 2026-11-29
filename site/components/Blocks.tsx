@@ -194,7 +194,7 @@ export function Footer() {
       <div className="footer__wash" aria-hidden="true">
         <img className="footer__glow" src={photoSource('house-dusk').small} alt="" loading="lazy" decoding="async" />
       </div>
-      <div className="footer__prints" aria-hidden="true">
+      <div className="footer__prints" data-zoom-group="">
         {FOOTER_PRINTS.map((id, i) => (
           <div key={id} className={`footer__print footer__print--${i}`}>
             <Photo id={id} variant="print" sizes="(min-width: 960px) 150px, 26vw" credit={false} />

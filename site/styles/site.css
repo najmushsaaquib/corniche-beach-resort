@@ -338,6 +338,14 @@
   color: var(--white);
 }
 
+/* Upright phones: the still is the first frame of the film's own tall cut, so the film
+   fades in over it without a shift. */
+@media (orientation: portrait) {
+  .hero {
+    background-image: url('/video/hero-poster-tall.webp');
+  }
+}
+
 .hero__video {
   position: absolute;
   inset: 0;
@@ -2657,3 +2665,263 @@
 
 
 
+/* ---------- Photo viewer (components/PhotoViewer.tsx, PhotoSwipe v5) ---------- */
+
+/* Every photo is a link to its largest file: the viewer opens it, and without JS the
+   browser does. A keyboard ring sits inside the photo, since frames clip their edges. */
+.zoom {
+  display: block;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.zoom:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -8px;
+}
+
+.pswp--corniche {
+  --pswp-bg: #241912;
+  --pswp-placeholder-bg: var(--dusk-2);
+  --pswp-icon-color: var(--gold-light);
+  --pswp-icon-color-secondary: var(--gold-light);
+  --pswp-error-text-color: var(--sand);
+  font-family: var(--font-text), sans-serif;
+}
+
+/* Dusk with a faint warm light behind the photo, never flat black. */
+.pswp--corniche .pswp__bg {
+  background: radial-gradient(120% 75% at 50% 42%, #4a372c 0%, #2d2018 55%, #1f1610 100%);
+}
+
+/* The photo as a print: a thin white border and a soft shadow beneath. */
+.pswp--corniche .pswp__img {
+  box-shadow:
+    0 0 0 clamp(6px, 1.5vmin, 11px) var(--white),
+    0 30px 60px -24px rgb(0 0 0 / 0.65);
+}
+
+.pswp--corniche .pswp__img--placeholder,
+.pswp--corniche .pswp__error-msg {
+  box-shadow: none;
+}
+
+/* Thin-line controls in gold-light, each on a soft dusk disc so they stay clear over the
+   brightest photo, even zoomed in. A faint dusk veil runs behind the top row too. */
+.pswp--corniche .pswp__top-bar {
+  height: 72px;
+  padding: 12px 10px 0 0;
+  background: linear-gradient(rgb(31 22 16 / 0.5), rgb(31 22 16 / 0));
+}
+
+.pswp--corniche .pswp__button {
+  width: 44px;
+  height: 44px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: rgb(36 25 18 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgb(226 196 143 / 0.22);
+  opacity: 1;
+  transition:
+    background-color 0.3s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.pswp--corniche .pswp__button:hover {
+  background: rgb(36 25 18 / 0.75);
+}
+
+/* A small press, so every tap is felt. */
+.pswp--corniche .pswp__button:active {
+  transform: scale(0.9);
+}
+
+.pswp--corniche .pswp__icn {
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--gold-light);
+}
+
+/* Zoomed in: the zoom button lights up (its + has already turned to −). */
+.pswp--corniche.pswp--zoomed-in .pswp__button--zoom {
+  background: var(--gold-light);
+}
+
+.pswp--corniche.pswp--zoomed-in .pswp__button--zoom .pswp__icn {
+  stroke: var(--dusk);
+}
+
+/* Play: a triangle, or two bars while playing, with a gold ring filling for each photo. */
+.pswp--corniche .pswp__button--play .pswp__play-track {
+  display: none;
+  stroke-width: 1;
+  opacity: 0.25;
+}
+
+.pswp--corniche .pswp__button--play.is-playing .pswp__play-track {
+  display: inline;
+}
+
+.pswp--corniche .pswp__button--play .pswp__play-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-width: 1.5;
+}
+
+.pswp--corniche .pswp__button--play .pswp__play-hold,
+.pswp--corniche .pswp__button--play.is-playing .pswp__play-go {
+  display: none;
+}
+
+.pswp--corniche .pswp__button--play.is-playing .pswp__play-hold {
+  display: inline;
+}
+
+.pswp--corniche .pswp__button--play.is-ticking .pswp__play-ring {
+  animation: pswp-ring 3.5s linear forwards;
+}
+
+@keyframes pswp-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pswp--corniche .pswp__button--arrow {
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0;
+}
+
+.pswp--corniche .pswp__button--arrow--prev {
+  left: 20px;
+}
+
+.pswp--corniche .pswp__button--arrow--next {
+  right: 20px;
+}
+
+.pswp--corniche .pswp__button--arrow .pswp__icn {
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  background: none;
+}
+
+.pswp--corniche .pswp__counter {
+  align-self: flex-start;
+  height: auto;
+  margin: 8px 0 0 14px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgb(36 25 18 / 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+  text-shadow: none;
+  opacity: 1;
+}
+
+/* Phones: the arrows sit at the bottom either side of the caption, within thumb's reach. */
+@media (max-width: 699px) {
+  .pswp--corniche.pswp--touch .pswp__button--arrow {
+    visibility: visible;
+    top: auto;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    margin: 0;
+  }
+
+  .pswp--corniche .pswp__button--arrow--prev {
+    left: 16px;
+  }
+
+  .pswp--corniche .pswp__button--arrow--next {
+    right: 16px;
+  }
+
+  .pswp--corniche .pswp__caption {
+    min-height: calc(92px + env(safe-area-inset-bottom));
+    justify-content: center;
+    padding: 0 76px env(safe-area-inset-bottom);
+  }
+}
+
+.pswp--corniche :focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* The caption: the photo's label in Bodoni italic, and its credit when it has one. */
+.pswp__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 24px calc(30px + env(safe-area-inset-bottom));
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.pswp__label {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 4.6vw, 1.55rem);
+  color: var(--white);
+}
+
+.pswp__credit {
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  opacity: 0.85;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.pswp__credit:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The caption never catches taps meant for the arrows beside it (PhotoSwipe turns
+   pointer events back on for its UI); only the credit link takes them. */
+.pswp--corniche .pswp__caption {
+  pointer-events: none;
+}
+
+.pswp--corniche .pswp__button--arrow {
+  z-index: 2;
+}
+
+/* A tap on the photo hides the controls; the caption goes with them. */
+.pswp--corniche:not(.pswp--ui-visible) .pswp__caption {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pswp--corniche .pswp__button,
+  .pswp__caption {
+    transition: none;
+  }
+
+  .pswp--corniche .pswp__button--play.is-ticking .pswp__play-ring {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 0.5;
+  }
+}

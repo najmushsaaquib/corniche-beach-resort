@@ -1,5 +1,6 @@
 import { photo as getPhoto, type PhotoId } from '@/content/resort';
 import { photoSource } from '@/lib/photo';
+import { zoomLink } from '@/lib/viewer';
 
 interface PhotoProps {
   id: PhotoId;
@@ -16,6 +17,8 @@ interface PhotoProps {
   caption?: boolean;
   /** false leaves the credit to the footer's Photo credits list. */
   credit?: boolean;
+  /** Tap to see it large (components/PhotoViewer.tsx). Off for bleeds and photos inside links. */
+  zoom?: boolean;
 }
 
 export function Photo({
@@ -26,6 +29,7 @@ export function Photo({
   priority = false,
   caption = true,
   credit: showCredit = true,
+  zoom = variant !== 'bleed',
 }: PhotoProps) {
   const p = getPhoto(id);
   const src = photoSource(id);
@@ -36,20 +40,24 @@ export function Photo({
     </a>
   );
 
+  const img = (
+    <img
+      src={src.src}
+      srcSet={src.srcSet}
+      sizes={sizes}
+      width={src.width}
+      height={src.height}
+      alt={p.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
+    />
+  );
+
   return (
     <figure className={[variant, className].filter(Boolean).join(' ')}>
       <div className="frame">
-        <img
-          src={src.src}
-          srcSet={src.srcSet}
-          sizes={sizes}
-          width={src.width}
-          height={src.height}
-          alt={p.alt}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : undefined}
-          decoding="async"
-        />
+        {zoom ? <a className="zoom" {...zoomLink(id)}>{img}</a> : img}
       </div>
       {variant === 'print' && (
         <figcaption>
