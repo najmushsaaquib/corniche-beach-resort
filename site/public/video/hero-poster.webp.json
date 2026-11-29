@@ -1,4 +1,4 @@
 {
-  "prompt": "Pre-existing: a still frame from the resort's own video (reference/videos/), saved from cornichebeachresort.com on 2026-11-28; extracted with ffmpeg and converted with cwebp",
-  "createdAt": "2026-11-28T06:38:39.823Z"
+  "prompt": "The first frame of the hero loop: Pexels 4782594 (Jess Loiterton, Pexels licence), 4K, flipped, 1920x1080; made with .cache/stock/encode-bloop.sh (ffmpeg) and converted with cwebp",
+  "createdAt": "2026-11-29T17:32:00.000Z"
 }

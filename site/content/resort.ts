@@ -35,36 +35,105 @@ const commons = (author: string, version: '3.0' | '4.0', file: string): Credit =
 
 export const PHOTOS = {
   'sunset-palms': { alt: 'Sunset over the sea through coconut palms', label: 'Sunset, palms' },
-  'sea-dusk': { alt: 'The Arabian Sea at dusk, deep blue under a pale band of light', label: 'The sea at dusk' },
+  'sea-dusk': {
+    alt: 'The Arabian Sea at dusk, deep blue under a pale band of light',
+    label: 'The sea at dusk',
+  },
   'sea-waves': { alt: 'Small evening waves rolling onto the sand', label: 'Evening waves' },
-  'sunset-shore': { alt: 'An orange sunset sky reflected on the wet shore', label: 'Sunset on the shore' },
-  'palms-path': { alt: 'Coconut palms over a paved garden path, with the sea behind', label: 'Palms and sea' },
-  'balcony-swing': { alt: 'A hanging cane swing chair on a balcony that looks out over palms to the sea', label: 'Balcony swing' },
-  sitout: { alt: 'A tiled sit-out terrace with stools, open on three sides to palms and the sea', label: 'Sit-out terrace' },
-  'house-day': { alt: 'The white two-storey house on a green lawn among coconut palms', label: 'The house by day' },
-  porch: { alt: 'The front porch seen from under the thatched gazebo, a car parked beside it', label: 'The porch' },
-  'house-dusk': { alt: 'The house lit up at dusk above a paved courtyard', label: 'The house at dusk' },
-  'house-night': { alt: 'The courtyard and house lit at night, with the gazebo beyond', label: 'The courtyard at night' },
-  'house-lights': { alt: 'Strip lights on the trees and the house at night', label: 'Garden at night' },
+  'sunset-shore': {
+    alt: 'An orange sunset sky reflected on the wet shore',
+    label: 'Sunset on the shore',
+  },
+  'palms-path': {
+    alt: 'Coconut palms over a paved garden path, with the sea behind',
+    label: 'Palms and sea',
+  },
+  'balcony-swing': {
+    alt: 'A hanging cane swing chair on a balcony that looks out over palms to the sea',
+    label: 'Balcony swing',
+  },
+  sitout: {
+    alt: 'A tiled sit-out terrace with stools, open on three sides to palms and the sea',
+    label: 'Sit-out terrace',
+  },
+  'house-day': {
+    alt: 'The white two-storey house on a green lawn among coconut palms',
+    label: 'The house by day',
+  },
+  porch: {
+    alt: 'The front porch seen from under the thatched gazebo, a car parked beside it',
+    label: 'The porch',
+  },
+  'house-dusk': {
+    alt: 'The house lit up at dusk above a paved courtyard',
+    label: 'The house at dusk',
+  },
+  'house-night': {
+    alt: 'The courtyard and house lit at night, with the gazebo beyond',
+    label: 'The courtyard at night',
+  },
+  'house-lights': {
+    alt: 'Strip lights on the trees and the house at night',
+    label: 'Garden at night',
+  },
   parking: { alt: 'A car parked on the paved drive beside the house', label: 'Parking' },
-  'garden-gazebo': { alt: 'A thatched gazebo with stools on the lawn, a garden swing beside it', label: 'Gazebo and swing' },
-  'garden-swing': { alt: 'The garden swing and gazebo on the lawn, with the sea beyond the palms', label: 'Garden swing' },
+  'garden-gazebo': {
+    alt: 'A thatched gazebo with stools on the lawn, a garden swing beside it',
+    label: 'Gazebo and swing',
+  },
+  'garden-swing': {
+    alt: 'The garden swing and gazebo on the lawn, with the sea beyond the palms',
+    label: 'Garden swing',
+  },
   'garden-lawn': { alt: 'The lawn leading to the thatched gazebo', label: 'The lawn' },
   'garden-path': { alt: 'A paved path beside the lawn under coconut palms', label: 'Garden path' },
-  'bedroom-sea': { alt: 'A bedroom with two windows looking out to palms and the sea', label: 'Sea-view bedroom' },
-  'bedroom-ac': { alt: 'An air-conditioned bedroom with a wooden bed and ceiling fan', label: 'Bedroom' },
+  'bedroom-sea': {
+    alt: 'A bedroom with two windows looking out to palms and the sea',
+    label: 'Sea-view bedroom',
+  },
+  'bedroom-ac': {
+    alt: 'An air-conditioned bedroom with a wooden bed and ceiling fan',
+    label: 'Bedroom',
+  },
   'bedroom-twin': { alt: 'A bedroom with a wooden double bed and wooden blinds', label: 'Bedroom' },
   'bedroom-bright': { alt: 'A bright bedroom with a wooden bed and two windows', label: 'Bedroom' },
-  'bedroom-wardrobe': { alt: 'A bedroom with a double bed, wardrobe and dressing mirror', label: 'Bedroom' },
-  'kitchenette-stove': { alt: 'A kitchenette with a stove, sink, cabinets and a fridge', label: 'Kitchenette' },
-  'kitchenette-fridge': { alt: 'A kitchenette with a tall fridge, sink and wooden cabinets', label: 'Kitchenette' },
+  'bedroom-wardrobe': {
+    alt: 'A bedroom with a double bed, wardrobe and dressing mirror',
+    label: 'Bedroom',
+  },
+  'kitchenette-stove': {
+    alt: 'A kitchenette with a stove, sink, cabinets and a fridge',
+    label: 'Kitchenette',
+  },
+  'kitchenette-fridge': {
+    alt: 'A kitchenette with a tall fridge, sink and wooden cabinets',
+    label: 'Kitchenette',
+  },
   sitting: { alt: 'A sitting area with a wooden bench and wooden blinds', label: 'Sitting area' },
-  terrace: { alt: 'A wide tiled terrace with two stools, open to coconut palms and the sea', label: 'The terrace' },
-  'shore-road': { alt: 'The beach road between green verges, running towards the sea at sunset', label: 'The beach road' },
-  'sea-fence': { alt: 'The sea at sunset beyond a white fence, the beach road and coconut palms', label: 'The sea over the fence' },
-  'kitchenette-counter': { alt: 'A kitchenette counter with a sink and wooden cabinets beside a panelled door', label: 'Kitchenette' },
-  'sitting-room': { alt: 'A bright room with a wooden bench, and a bed seen through the doorway', label: 'Sitting area' },
-  'bedroom-panel': { alt: 'A bedroom with a carved wooden bed, a wood-panelled wall and wooden blinds', label: 'Bedroom' },
+  terrace: {
+    alt: 'A wide tiled terrace with two stools, open to coconut palms and the sea',
+    label: 'The terrace',
+  },
+  'shore-road': {
+    alt: 'The beach road between green verges, running towards the sea at sunset',
+    label: 'The beach road',
+  },
+  'sea-fence': {
+    alt: 'The sea at sunset beyond a white fence, the beach road and coconut palms',
+    label: 'The sea over the fence',
+  },
+  'kitchenette-counter': {
+    alt: 'A kitchenette counter with a sink and wooden cabinets beside a panelled door',
+    label: 'Kitchenette',
+  },
+  'sitting-room': {
+    alt: 'A bright room with a wooden bench, and a bed seen through the doorway',
+    label: 'Sitting area',
+  },
+  'bedroom-panel': {
+    alt: 'A bedroom with a carved wooden bed, a wood-panelled wall and wooden blinds',
+    label: 'Bedroom',
+  },
   'beach-drive': {
     alt: 'Cars driving on the wide, flat sand of Muzhappilangad beach under a blue sky',
     label: 'Drive-in beach',
@@ -104,7 +173,8 @@ export function photo(id: PhotoId): Photo {
 export const PHONE_DISPLAY = '+91 89518 47310';
 const PHONE_E164 = '918951847310';
 /** Pre-filled so the first message already carries what the host needs to answer. */
-const WHATSAPP_TEXT = "Hello, I'd like to ask about a stay at Corniche Beach Resort.\nDates: \nNumber of guests: ";
+const WHATSAPP_TEXT =
+  "Hello, I'd like to ask about a stay at Corniche Beach Resort.\nDates: \nNumber of guests: ";
 
 export const CONTACT = {
   name: 'Corniche Beach Resort',
@@ -130,13 +200,32 @@ export interface Film {
 
 /** The resort's own videos (reference/videos), compressed and muted for the web. */
 export const FILMS = {
-  // Waves from above, slowed to half speed from a 60 fps source, so still smooth. The phone
-  // held upright gets its own tall cut; lib/film.ts picks the file.
+  // Clear water meeting sand, from straight above: a 4K stock clip (Pexels 4782594, Jess Loiterton,
+  // Pexels licence, no credit required), flipped so the sea sits behind the words, slowed to 0.8x.
+  // A 13 s loop whose last 4 s dissolve into its first, at the closest surf match in the clip
+  // (encode script: .cache/stock/encode-bloop.sh). Never presented as the resort's own beach.
   hero: {
     files: {
-      tall: { av1: '/video/hero-tall.av1.mp4', h264: '/video/hero-tall.mp4' },
-      wide: { av1: '/video/hero-1080.av1.mp4', h264: '/video/hero-1080.mp4' },
-      wideSmall: { av1: '/video/hero-720.av1.mp4', h264: '/video/hero-720.mp4' },
+      tall: {
+        av1: '/video/hero-tall.av1.mp4',
+        hevc: '/video/hero-tall.hevc.mp4',
+        h264: '/video/hero-tall.mp4',
+      },
+      wideLarge: {
+        av1: '/video/hero-1440.av1.mp4',
+        hevc: '/video/hero-1440.hevc.mp4',
+        h264: '/video/hero-1440.mp4',
+      },
+      wide: {
+        av1: '/video/hero-1080.av1.mp4',
+        hevc: '/video/hero-1080.hevc.mp4',
+        h264: '/video/hero-1080.mp4',
+      },
+      wideSmall: {
+        av1: '/video/hero-720.av1.mp4',
+        hevc: '/video/hero-720.hevc.mp4',
+        h264: '/video/hero-720.mp4',
+      },
     },
     poster: '/video/hero-poster.webp',
   },
@@ -152,7 +241,11 @@ export const FILMS = {
     title: 'The balcony',
     description: 'A walk along the balcony, with the sea beyond the palms.',
   },
-} satisfies { hero: { files: HeroFiles; poster: string }; seaToDoor: Film; balcony: Film };
+} satisfies {
+  hero: { files: HeroFiles; poster: string };
+  seaToDoor: Film;
+  balcony: Film;
+};
 
 export const WELCOME = {
   heading: 'Experience tranquility',
@@ -268,7 +361,16 @@ export const PLACES: { id: string; name: string; where: string; text: string; ph
 export const GALLERY: { title: string; photos: PhotoId[] }[] = [
   {
     title: 'The sea',
-    photos: ['sea-dusk', 'sea-fence', 'sunset-shore', 'sunset-palms', 'shore-road', 'sea-waves', 'palms-path', 'beach-fisherman'],
+    photos: [
+      'sea-dusk',
+      'sea-fence',
+      'sunset-shore',
+      'sunset-palms',
+      'shore-road',
+      'sea-waves',
+      'palms-path',
+      'beach-fisherman',
+    ],
   },
   {
     title: 'The house and garden',
@@ -331,26 +433,51 @@ export const QUICK_FACTS: { label: string; short: string; icon: FacilityIcon }[]
 export const GLANCE = {
   heading: 'A white house among the palms, facing the sea',
   body: 'A holiday home in front of Muzhappilangad Drive-in Beach, with a garden, a terrace and room service. Air-conditioned rooms, a kitchenette in every unit, and breakfast each morning.',
-  photos: ['house-dusk', 'balcony-swing', 'bedroom-sea', 'garden-gazebo', 'sunset-palms'] as PhotoId[],
+  photos: [
+    'house-dusk',
+    'balcony-swing',
+    'bedroom-sea',
+    'garden-gazebo',
+    'sunset-palms',
+  ] as PhotoId[],
 };
 
 export type TourIcon = 'bed' | 'cooking' | 'sofa' | 'trees';
 
 /** Home and Stay: the house room by room, one tab per part of it. */
-export const TOUR: { key: string; title: string; text: string; icon: TourIcon; photos: PhotoId[] }[] = [
+export const TOUR: {
+  key: string;
+  title: string;
+  text: string;
+  icon: TourIcon;
+  photos: PhotoId[];
+}[] = [
   {
     key: 'bedrooms',
     title: 'Bedrooms',
     text: 'Air-conditioned, with a seating and/or dining area. Watch the sea through your room window.',
     icon: 'bed',
-    photos: ['bedroom-sea', 'bedroom-panel', 'bedroom-wardrobe', 'bedroom-ac', 'bedroom-twin', 'bedroom-bright'],
+    photos: [
+      'bedroom-sea',
+      'bedroom-panel',
+      'bedroom-wardrobe',
+      'bedroom-ac',
+      'bedroom-twin',
+      'bedroom-bright',
+    ],
   },
   {
     key: 'kitchen',
     title: 'Kitchenette',
     text: 'A fully equipped kitchenette in every unit, so you can cook your own meals. Asian and halal breakfast is served each morning.',
     icon: 'cooking',
-    photos: ['kitchenette-stove', 'kitchenette-counter', 'kitchenette-fridge', 'sitting-room', 'sitting'],
+    photos: [
+      'kitchenette-stove',
+      'kitchenette-counter',
+      'kitchenette-fridge',
+      'sitting-room',
+      'sitting',
+    ],
   },
   {
     key: 'terraces',

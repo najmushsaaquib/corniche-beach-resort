@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { FacilityList, PageHeader, ReserveBand } from '@/components/Blocks';
 import { Photo } from '@/components/Photo';
 import { Reveal } from '@/components/Reveal';
 import { RoomTour } from '@/components/RoomTour';
 import { Collage } from '@/components/Collage';
 
-export const metadata: Metadata = { title: 'Stay' };
+export const metadata: Metadata = pageMeta(
+  '/stay',
+  'Stay',
+  'Sea-view, air-conditioned rooms, kitchenettes, a garden and terrace, and homely halal breakfast by the sea.',
+);
 
 export default function Stay() {
   return (
@@ -36,7 +41,10 @@ export default function Stay() {
               unit also has a fully equipped kitchenette, so you can prepare your own meals.
             </p>
           </Reveal>
-          <Collage photos={['kitchenette-stove', 'sitting', 'kitchenette-fridge']} className="collage--three" />
+          <Collage
+            photos={['kitchenette-stove', 'sitting', 'kitchenette-fridge']}
+            className="collage--three"
+          />
         </div>
       </section>
 
@@ -58,12 +66,17 @@ export default function Stay() {
               Out and <em>about</em>
             </h2>
             <p className="lede lede--ink">
-              Diving and fishing are possible in the surroundings, and we can arrange a rental car if
-              you would like to discover the area.
+              Diving and fishing are possible in the surroundings, and we can arrange a rental car
+              if you would like to discover the area.
             </p>
           </Reveal>
           <Reveal delay={120}>
-            <Photo id="beach-fisherman" variant="print" className="print--wide tilt-r" sizes="(min-width: 960px) 46vw, 92vw" />
+            <Photo
+              id="beach-fisherman"
+              variant="print"
+              className="print--wide tilt-r"
+              sizes="(min-width: 960px) 46vw, 92vw"
+            />
           </Reveal>
         </div>
       </section>

@@ -1,4 +1,4 @@
 {
-  "prompt": "Pre-existing: the first frame of the resort's own drone video (reference/videos/cbr.mp4), cropped 608x1080 for upright phones with ffmpeg and converted with sharp",
-  "createdAt": "2026-11-29T12:06:46.000Z"
+  "prompt": "The first frame of the hero loop's tall cut: Pexels 4782594 (Jess Loiterton, Pexels licence), 4K, flipped, cropped 1215x2160 and scaled to 720x1280; made with .cache/stock/encode-bloop.sh (ffmpeg) and converted with cwebp",
+  "createdAt": "2026-11-29T17:32:00.000Z"
 }

@@ -3,16 +3,18 @@ import localFont from 'next/font/local';
 import { Footer } from '@/components/Blocks';
 import { BackToTop } from '@/components/BackToTop';
 import { Header } from '@/components/Header';
+import { SHARE_IMAGE, SITE_NAME, SITE_URL } from '@/lib/meta';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import './globals.css';
 import '@/styles/site.css';
 
-// Bodoni Moda (indestructible type*) for headings, with real bold and italic; Jost (also
-// indestructible type*) for text. Both SIL OFL 1.1; licences sit beside the files in app/fonts.
+// Playfair Display (Claus Eggers Sørensen) for headings, chosen on 2026-11-29 over Bodoni Moda
+// for easier reading at size, with real bold and italic; Jost (indestructible type*) for text.
+// Both SIL OFL 1.1; licences sit beside the files in app/fonts.
 const display = localFont({
   src: [
-    { path: './fonts/BodoniModa-normal-400_900.woff2', weight: '400 900', style: 'normal' },
-    { path: './fonts/BodoniModa-italic-400_900.woff2', weight: '400 900', style: 'italic' },
+    { path: './fonts/PlayfairDisplay-normal-400_900.woff2', weight: '400 900', style: 'normal' },
+    { path: './fonts/PlayfairDisplay-italic-400_900.woff2', weight: '400 900', style: 'italic' },
   ],
   variable: '--font-display',
   display: 'swap',
@@ -33,7 +35,21 @@ export const metadata: Metadata = {
   },
   description:
     'A calm seaside holiday home in front of Muzhappilangad Drive-in Beach, Kannur. Sea views, a garden and terrace, kitchenettes and halal breakfast. Plan your stay on WhatsApp.',
-  icons: { icon: '/photos/logo.png' },
+  icons: { icon: '/photos/logo.png', apple: '/photos/logo.png' },
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
+  // The card a shared link shows on WhatsApp, Facebook, X and iMessage (lib/meta.ts).
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: SITE_NAME,
+    locale: 'en_IN',
+    title: 'Corniche Beach Resort · Muzhappilangad Drive-in Beach, Kannur',
+    description:
+      'A calm seaside holiday home in front of Muzhappilangad Drive-in Beach, Kannur. Sea views, a garden and terrace, and halal breakfast. Plan your stay on WhatsApp.',
+    images: [SHARE_IMAGE],
+  },
+  twitter: { card: 'summary_large_image', images: [SHARE_IMAGE.url] },
 };
 
 export const viewport: Viewport = {

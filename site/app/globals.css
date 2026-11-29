@@ -1,5 +1,5 @@
 /* Warm coastal: sun-warmed sand (grain only in a few places), a deep dusk brown in
-   place of black, the logo's gold used sparingly, Bodoni Moda headings (with an italic turn
+   place of black, the logo's gold used sparingly, Playfair Display headings (with an italic turn
    of phrase) and Jost text. Depth from prints pegged, pinned and layered, soft long warm
    shadows, and frosted glass only over film. Calm motion, nothing fast, nothing sudden. */
 
@@ -191,7 +191,7 @@ button {
   text-wrap: balance;
 }
 
-/* The italic turn at the end of a heading: Bodoni's italic, lighter, in the logo's gold. */
+/* The italic turn at the end of a heading: Playfair's italic, lighter, in the logo's gold. */
 .display em,
 .h2 em {
   font-style: italic;

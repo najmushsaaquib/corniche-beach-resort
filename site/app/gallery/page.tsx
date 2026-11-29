@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { PageHeader, ReserveBand } from '@/components/Blocks';
 import { Film } from '@/components/Film';
 import { Hanger } from '@/components/Hanger';
@@ -7,12 +8,20 @@ import { Reveal } from '@/components/Reveal';
 import { FILMS, GALLERY } from '@/content/resort';
 import { widePrints } from '@/lib/photo';
 
-export const metadata: Metadata = { title: 'Gallery' };
+export const metadata: Metadata = pageMeta(
+  '/gallery',
+  'Gallery',
+  'The sea, the house and garden, and the rooms, as they are.',
+);
 
 export default function Gallery() {
   return (
     <>
-      <PageHeader title="Gallery" intro="The sea, the house and garden, and the rooms, as they are." photo="sunset-palms" />
+      <PageHeader
+        title="Gallery"
+        intro="The sea, the house and garden, and the rooms, as they are."
+        photo="sunset-palms"
+      />
 
       <section className="section section--sand-deep" aria-labelledby="films-title">
         <div className="wrap">
@@ -52,7 +61,9 @@ export default function Gallery() {
                     <Photo
                       id={id}
                       variant="print"
-                      sizes={wide ? '(min-width: 1100px) 44vw, 72vw' : '(min-width: 1100px) 22vw, 72vw'}
+                      sizes={
+                        wide ? '(min-width: 1100px) 44vw, 72vw' : '(min-width: 1100px) 22vw, 72vw'
+                      }
                       className={i % 3 === 0 ? 'tilt-l' : i % 3 === 2 ? 'tilt-r' : undefined}
                     />
                   </div>

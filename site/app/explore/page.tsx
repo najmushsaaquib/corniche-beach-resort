@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { PageHeader, ReserveBand } from '@/components/Blocks';
 import { Photo } from '@/components/Photo';
 import { Reveal } from '@/components/Reveal';
 import { PLACES } from '@/content/resort';
 
-export const metadata: Metadata = { title: 'Explore' };
+export const metadata: Metadata = pageMeta(
+  '/explore',
+  'Explore',
+  'Muzhappilangad Drive-in Beach at the door, Fort St. Angelo and Pythal Mala nearby: the best of Kannur from a quiet base.',
+);
 
 export default function Explore() {
   return (
@@ -31,14 +36,38 @@ export default function Explore() {
               <p className="lede lede--ink">{p.text}</p>
             </Reveal>
             <Reveal delay={120} className={p.id === 'fort' ? 'pair' : undefined}>
-              {p.id === 'beach' && <Photo id="beach-drive" variant="print" className="print--wide tilt-r" sizes="(min-width: 960px) 52vw, 92vw" />}
+              {p.id === 'beach' && (
+                <Photo
+                  id="beach-drive"
+                  variant="print"
+                  className="print--wide tilt-r"
+                  sizes="(min-width: 960px) 52vw, 92vw"
+                />
+              )}
               {p.id === 'fort' && (
                 <>
-                  <Photo id="fort-walls" variant="print" className="tilt-l" sizes="(min-width: 960px) 30vw, 92vw" />
-                  <Photo id="fort-corridor" variant="print" className="tilt-r" sizes="(min-width: 960px) 22vw, 70vw" />
+                  <Photo
+                    id="fort-walls"
+                    variant="print"
+                    className="tilt-l"
+                    sizes="(min-width: 960px) 30vw, 92vw"
+                  />
+                  <Photo
+                    id="fort-corridor"
+                    variant="print"
+                    className="tilt-r"
+                    sizes="(min-width: 960px) 22vw, 70vw"
+                  />
                 </>
               )}
-              {p.id === 'pythal' && <Photo id="pythal-ridge" variant="print" className="print--wide tilt-l" sizes="(min-width: 960px) 52vw, 92vw" />}
+              {p.id === 'pythal' && (
+                <Photo
+                  id="pythal-ridge"
+                  variant="print"
+                  className="print--wide tilt-l"
+                  sizes="(min-width: 960px) 52vw, 92vw"
+                />
+              )}
             </Reveal>
           </div>
         </section>

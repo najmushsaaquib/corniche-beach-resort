@@ -1,6 +1,6 @@
 # Handoff: Corniche Beach Resort redesign
 
-Last updated 2026-11-29 (evening). Read this first, then `PRODUCT.md`, then `reports/Luxury resort website design patterns.md`.
+Last updated 2026-11-29 (late evening, session 3). Read this first, then `PRODUCT.md`, then `reports/Luxury resort website design patterns.md`.
 
 ## What this is
 
@@ -50,7 +50,7 @@ The redesign of cornichebeachresort.com, a small seaside holiday home on Muzhapp
 
 The user saw the Newsreader / paper / laterite "merge pass" (commit `8944198`), found it dull, and asked to go back to the live look (`7c639a0`) and improve on that. That is what's on the branch now.
 
-- **Type:** Bodoni Moda (display) and Jost (text), self-hosted in `site/app/fonts/` (OFL). The user compared five faces on a live picker and chose Bodoni Moda. Headings use the "play": white or dusk roman plus a gold italic turn of phrase (e.g. "Corniche *Beach Resort*").
+- **Type:** Playfair Display (display, chosen 2026-11-29 for readability; it replaced Bodoni Moda) and Jost (text), self-hosted in `site/app/fonts/` (OFL). Headings use the "play": white or dusk roman plus a gold italic turn of phrase (e.g. "Corniche *Beach Resort*").
 - **Palette (`site/app/globals.css`):**
 
   | Token | Value |
@@ -95,47 +95,89 @@ The user saw the Newsreader / paper / laterite "merge pass" (commit `8944198`), 
 - **Wording:** "Plan your stay" (header, Contact), "Ask about dates" / "Call …", and "We'd love to *welcome you*" on the closing band. The WhatsApp message opens with blank lines for Dates and Number of guests.
 - **Taps:** no blue tap highlight; focus rings show for the keyboard only. A tap on a link to the current page glides to the top (`components/BackToTop.tsx`).
 
+## Done on 2026-11-29 (session 2)
+
+Committed and deployed (`main` at `e83c811`, live on resort.najmushsaaquib.com):
+- **Photo viewer:** PhotoSwipe v5 (`components/PhotoViewer.tsx`, `lib/viewer.ts`). Every print and plain photo
+  is a link to its largest file. A drag on a drying line never opens the viewer. Play-through with a gold
+  ring, + turns to − when zoomed, bottom arrows on phones, captions with credits.
+- **Hero film, the resort's own `cbr.mp4`:** half speed (60 fps source), a tall cut for upright phones,
+  1080p and 720p, picked by `lib/film.ts`. Save-Data, 2G and reduced motion get the still.
+- **Wave menu icon; hero order on phones:** title, line, facts table, then the buttons at the very bottom.
+- **The dock (WhatsApp/Call bar):** rises once past the hero after a random 5 to 7 s, then stays; it steps
+  aside only while the hero's own buttons are on screen (`lib/dock.ts`).
+
+Done but NOT committed (in the working tree; the gates pass):
+- **Heading font is now Playfair Display** (the user's final choice; Bodoni removed). Self-hosted in `app/fonts/`.
+- **Share cards:** `lib/meta.ts` (`pageMeta`, `SITE_URL`, `OG_VERSION`). `bun run og` draws
+  `public/og/corniche.jpg` with `scripts/generate-og.mjs` (ported from najmushsaaquib.com, resvg plus TTFs
+  in `scripts/fonts/`).
+- **Hero facts table:** richer glass (`.hero .facts.glass`).
+- **Menu waves:** three different "tide" lines that wash out to the right and roll back in from the left.
+- **Hero veil:** lighter, shading only behind the words, plus a soft text shadow on the hero and the header.
+- **`lib/film.ts`:** AV1, then HEVC (Safari and iPhone), then H.264, plus an optional 1440p tier for large
+  sharp screens.
+- **TEMPORARY comparison switches in `HeroVideo.tsx`:** `?hero=b`, `?hero=c` (with `&lite=1`), `?hero=4k`
+  and `?veil=0`. They load the comparison sets `hero-b-*`, `hero-c-*` and `hero-cl-*` in `public/video/`
+  (about 290 MB, untracked). **Never commit those sets.** Keep only the final choice and delete the rest
+  along with the switches.
+
+Raw 4K stock downloads (Pexels licence, no credit needed), plus every encode script used, are kept in
+`.cache/stock/` (git-ignored):
+- `pexels-4782594-jess-loiterton-4k.mp4`: 3840×2160, 29.97 fps, 16.9 s, static overhead, clear turquoise water
+  meeting sand. This is set "b".
+- `pexels-6775423-ben-mack-4k-portrait.mp4`: 2160×3840, 23.98 fps, 15.9 s, overhead, camera drifting, lots of
+  foam. This is set "c": turned a quarter turn for wide screens, as filmed for phones.
+
+What the user learned comparing them:
+- Quality comes from bitrate and size, not the source alone. Capping 1080p at about 1 Mbps smeared the foam;
+  the untouched 4K with no veil looked top-notch.
+- Foam-heavy footage is very heavy: clip c's light version is still about 5 MB for a phone.
+
+## Done on 2026-11-29 (session 3), NOT committed (the gates pass)
+
+- **Hero film, final:** set b only (Pexels 4782594, Jess Loiterton, 4K), flipped so the sea is behind
+  the words, at 0.8x. A 13 s loop: frames 0..312 of the slowed clip, chosen by searching every start
+  and length for the closest surf match; the last 4 s dissolve into the first with smoothstep easing.
+  Files are the plain `hero-*` names (they replace the old `cbr.mp4` cuts): AV1 (SVT preset 5, crf
+  30), HEVC and H.264 on the Mac's video chip, at 1440/1080/720 plus a 1080x1920 tall cut. SSIM about
+  0.973 against the lossless cut. Script: `.cache/stock/encode-bloop.sh`. About 1.5 min on 4 threads.
+- **What the user rejected, so don't retry:** a pan baked into a static clip (out and back gives the
+  loop away); an edge-blended tile slid sideways on a canvas (didn't look real); real drone pans
+  (Pexels 16761947 curves at both ends; 11203150 is only 1080p and greener). Sand at the foot (v2)
+  was dropped.
+- **The hero's foot (`components/Shore.tsx`):** the first screen ends with the buttons; just below
+  the fold the sea ends in an SVG surf edge (noise-roughened foam lace that laps gently), then sand,
+  a sea star and crab holes at the top of the glance section, with a faint grain there only.
+- **Hero facts table and closing band:** frosted glass, as on the live site: a light see-through
+  tint, `blur(36px)` and a backdrop `brightness(0.62–0.72)` that dims what's behind, white text at
+  weight 500, gold-light icons and italic. The user rejected solid white panes ("looks bogus").
+  On phones every fact fits one line down to 375 px. The closing band's wash is brighter and more
+  golden.
+- **Home, Around the resort:** the beach photo is mounted like the prints beside it.
+- **README:** rewritten with screenshots in `docs/screenshots/`.
+- **Video work rule from the user:** never tie up all 8 cores for long. Use the video chip for HEVC
+  and H.264, a faster SVT preset with `lp=4`, and keep encodes to a few minutes.
+- `.cache/stock/work*` holds temporary 4K masters and lossless cuts (several GB); the user hasn't
+  yet said whether to delete them. The raw clips and scripts stay.
+
 ## Next session: do these in order
 
-### 1. Tap to enlarge: a proper photo viewer (phone first)
+### 1. The hero film: DONE in session 3 (not committed)
+See "Done on 2026-11-29 (session 3)" below.
 
-- **Scope:** tap any photo to see it big: the drying-line prints first, then collages, the gallery grid, the room tour, Explore and the footer prints.
-- **Gestures:** swipe between photos, pinch-zoom, swipe down or Esc to close, keyboard, focus trap, captions (the photo's label, plus its credit when it has one).
-- **Images:** serve the largest file for each photo (`photoSource(id).srcSet`).
-- **Reuse a proven library:** PhotoSwipe v5 (MIT, best phone gestures) or yet-another-react-lightbox (MIT). Don't write one.
-- **Style it in the site's language:**
-  - a dusk backdrop
-  - the photo in a thin white print border
-  - the label in Bodoni italic
-  - gold-light controls
-  - calm fades, with reduced motion respected
-- **Taps vs drags:** a tap opens the viewer; a drag must still move the line without opening it.
-
-### 2. Sharper films, with a light fallback for weaker phones (ask first: rule 4)
-
-- **Current files (`site/public/video/`):**
-  - `hero-1600.mp4` (3.4 MB) and `hero-960.mp4` (1.3 MB), from `reference/videos/cbr.mp4`: a 1080p, 15 s drone shot of waves.
-  - `sea-to-door.mp4` and `balcony.mp4` (about 1 MB each), from 360p originals in `reference/videos/`.
-- **The user's ask:** sharper, HD versions that stay close to today's footage, without heavy pages.
-- **Realistic answer:**
-  - The hero comes from a 1080p source, so a better encode can sharpen it: H.264 plus AV1 or WebM at 1080p and 720p.
-  - The two 360p resort films can't truly become HD. Upscaling only softens them. Options:
-    - get the owners' original files
-    - find free-licence (Pexels or Coverr) HD clips of similar scenes, as sea texture only, never claimed as the resort
-    - AI upscaling, with honest caveats
-- **Delivery:**
-  - pick a file by screen and connection (`matchMedia`, `navigator.connection.saveData` / `effectiveType`)
-  - keep a poster image
-  - pause off-screen
-  - reduced motion and Save-Data get the still image
-- **Before downloading or encoding anything,** tell the user the clips, licences, tools (ffmpeg), time and CPU, and wait for a yes.
-- **Open question for the user:** "green everywhere" on the live site most likely means the teal cast of the hero sea film. Confirm, and grade the new encode warmer if so.
+### 2. Commit once the user approves the look
+Commit the uncommitted work above. The comparison sets and switches are already gone.
+- Bump `OG_VERSION` if the card is redrawn.
+- The user deploys: `ssh home-vps '~/.local/bin/openship --local deploy --project proj_J2JGFqqAv-tTI-ot --branch main --env production --watch'`.
+  Push `main` first (fast-forward from `redesign-merge`).
+- After the deploy, check the share card in WhatsApp; WhatsApp caches cards.
 
 ### 3. The rest of the original list
-
 1. Knockout text: the sea showing through one big word ("Corniche"), once only, with a readable fallback.
 2. A calm, staged landing animation with `motion/react`; reduced motion respected.
-3. One soft sea-glass teal (start around `#6f9a96`), used only as a blurred wash in one or two places. Never on text or buttons.
+3. One soft sea-glass teal (start around `#6f9a96`), used only as a blurred wash in one or two places. Never on
+   text or buttons. (The user said to forget the "green everywhere" question.)
 
 ## Also pending
 

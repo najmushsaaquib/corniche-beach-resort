@@ -8,3 +8,6 @@ dist/
 
 # Raw source videos (re-downloadable); the web versions live in site/public/video
 reference/videos/
+
+# Raw stock downloads and encode scripts, kept out of git
+.cache/

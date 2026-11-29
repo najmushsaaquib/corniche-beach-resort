@@ -8,6 +8,7 @@ import { HeroVideo } from '@/components/HeroVideo';
 import { Photo } from '@/components/Photo';
 import { Reveal } from '@/components/Reveal';
 import { RoomTour } from '@/components/RoomTour';
+import { SandBits, ShoreEdge } from '@/components/Shore';
 import { FILMS, GLANCE, HERO, PLACES } from '@/content/resort';
 
 /** The print wall before the gallery link: a mix of sea, house and rooms. */
@@ -20,6 +21,8 @@ export default function Home() {
       <section className="hero">
         <HeroVideo />
         <div className="hero__veil" aria-hidden="true" />
+        {/* The sea ends in the surf's edge, just below the first screen. */}
+        <ShoreEdge className="hero__shore" />
         <div className="hero__text wrap">
           <h1 className="display display--hero enter">
             Corniche <em>Beach Resort</em>
@@ -38,6 +41,7 @@ export default function Home() {
 
       {/* 2. The house itself, within the first scroll. */}
       <section className="section glance" aria-labelledby="glance-title">
+        <SandBits className="glance__sandbits" />
         <div className="wrap glance__grid">
           <Reveal className="glance__text">
             <h2 id="glance-title" className="display">

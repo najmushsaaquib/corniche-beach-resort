@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { GettingHere, PageHeader, ReserveButtons } from '@/components/Blocks';
 import { Reveal } from '@/components/Reveal';
 import { CONTACT } from '@/content/resort';
 
-export const metadata: Metadata = { title: 'Contact' };
+export const metadata: Metadata = pageMeta(
+  '/contact',
+  'Contact',
+  'Ask about dates on WhatsApp or call us. Drive in beach, Muzhappilangad, Edakkad, Kerala 670662.',
+);
 
 export default function Contact() {
   return (

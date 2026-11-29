@@ -3,7 +3,7 @@
 /**
  * Tap a photo to see it large. The viewer is PhotoSwipe v5 (photoswipe.com, MIT, © Dmitry
  * Semenov), used as it ships and dressed in the site's own look in styles/site.css: dusk
- * ground, the photo in a white print border, its label in Bodoni italic, gold-light controls.
+ * ground, the photo in a white print border, its label in Playfair italic, gold-light controls.
  * PhotoSwipe brings the phone gestures: swipe between photos, pinch and double-tap to zoom,
  * swipe down (or Esc) to close, arrow keys, a focus trap and focus returned on close.
  *

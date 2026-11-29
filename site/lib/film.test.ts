@@ -27,3 +27,22 @@ describe('pickHero', () => {
     expect(pickHero(files, { ...laptop, effectiveType: '2g' })).toBeNull();
   });
 });
+
+describe('pickHero with a 1440p file', () => {
+  const big = { ...files, wideLarge: { av1: '1440.av1', h264: '1440.264' } };
+  it('gives large sharp screens 1440p, unless the connection is slow', () => {
+    expect(pickHero(big, { ...laptop, width: 1980, dpr: 2 })).toBe('1440.av1');
+    expect(pickHero(big, { ...laptop, width: 1980, dpr: 2, effectiveType: '3g' })).toBe('720.av1');
+    expect(pickHero(big, { ...laptop, width: 1600, dpr: 1 })).toBe('1080.av1');
+  });
+});
+
+describe('pickHero with HEVC', () => {
+  const withHevc = { ...files, tall: { ...files.tall, hevc: 'tall.hevc' } };
+  it('prefers AV1, then HEVC (Safari), then H.264', () => {
+    expect(pickHero(withHevc, { ...phone, hevc: true })).toBe('tall.av1');
+    expect(pickHero(withHevc, { ...phone, av1: false, hevc: true })).toBe('tall.hevc');
+    expect(pickHero(withHevc, { ...phone, av1: false, hevc: false })).toBe('tall.264');
+    expect(pickHero(files, { ...phone, av1: false, hevc: true })).toBe('tall.264');
+  });
+});
