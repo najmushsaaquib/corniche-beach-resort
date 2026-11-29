@@ -1,21 +1,32 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
-import { CONTACT, FACILITIES, GETTING_HERE, NAV, QUICK_FACTS, REVIEWS, credits, type PhotoId } from '@/content/resort';
+import { ArrowRight, Phone } from 'lucide-react';
+import { CONTACT, FACILITIES, GETTING_HERE, NAV, REVIEWS, credits, type PhotoId } from '@/content/resort';
 import { photoSource } from '@/lib/photo';
 import { Icon } from './Icons';
 import { Photo } from './Photo';
 import { Reveal } from './Reveal';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-/** The opening of every inner page: a full-bleed photo with the page title over a soft veil. */
-export function PageHeader({ title, intro, photo }: { title: string; intro: string; photo: PhotoId }) {
+/** The opening of every inner page: a tall photo with the page title low on it. */
+export function PageHeader({
+  label,
+  title,
+  intro,
+  photo,
+}: {
+  label: string;
+  title: ReactNode;
+  intro: string;
+  photo: PhotoId;
+}) {
   return (
     <section className="pagehead">
       <Photo id={photo} sizes="100vw" variant="bleed" className="pagehead__photo" priority />
       <div className="pagehead__text wrap">
-        <h1 className="display enter">{title}</h1>
-        <p className="lede enter enter--2">{intro}</p>
+        <p className="label label--light enter">{label}</p>
+        <h1 className="h1 enter enter--2">{title}</h1>
+        <p className="pagehead__intro enter enter--3">{intro}</p>
       </div>
     </section>
   );
@@ -25,90 +36,82 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
   return (
     <Link className="textlink" href={href}>
       {children}
-      <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
+      <ArrowRight size={16} strokeWidth={1.25} aria-hidden="true" />
     </Link>
   );
 }
 
-export function ReserveButtons({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
+/** WhatsApp first (the host answers there), then a plain phone call. */
+export function ReserveButtons({ tone = 'ink' }: { tone?: 'ink' | 'light' }) {
   return (
-    <div className="actions">
-      <a
-        className={`btn btn--solid${tone === 'light' ? ' btn--navy' : ''}`}
-        href={CONTACT.whatsapp}
-        target="_blank"
-        rel="noopener"
-      >
-        <WhatsAppIcon size={18} />
-        Reserve on WhatsApp
+    <div className={`actions actions--${tone}`}>
+      <a className="btn btn--solid" href={CONTACT.whatsapp} target="_blank" rel="noopener">
+        <WhatsAppIcon size={16} />
+        Ask about dates
       </a>
       <a className="btn btn--line" href={CONTACT.tel}>
-        <Phone size={17} strokeWidth={1.5} aria-hidden="true" />
-        {CONTACT.phoneDisplay}
+        <Phone size={15} strokeWidth={1.25} aria-hidden="true" />
+        Call {CONTACT.phoneDisplay}
       </a>
     </div>
   );
 }
 
-/**
- * The closing invitation on every page but Contact: a sunset blurred into a warm wash behind a
- * pane of frosted glass, so the last thing on every page is the sea's colour, not a flat band.
- */
-export function ReserveBand() {
+/** The closing invitation on every page but Contact. */
+export function PlanStay() {
   return (
-    <section className="reserve" aria-labelledby="reserve-title">
-      <img className="reserve__wash" src={photoSource('sunset-shore').small} alt="" loading="lazy" decoding="async" />
-      <div className="wrap">
-        <Reveal className="reserve__pane glass">
-          <h2 id="reserve-title" className="h2">
-            Plan your <em>stay</em>
-          </h2>
-          <p className="lede">
-            Message us on WhatsApp or call to reserve. Tell us your dates and who&rsquo;s coming, and
-            we&rsquo;ll take it from there.
-          </p>
-          <ReserveButtons />
-        </Reveal>
-      </div>
+    <section className="plan grain" aria-labelledby="plan-title">
+      <img className="plan__wash" src={photoSource('sunset-shore').small} alt="" loading="lazy" decoding="async" />
+      <Reveal className="wrap plan__inner">
+        <p className="label">Plan your stay</p>
+        <h2 id="plan-title" className="h2">
+          Tell us your dates, and we&rsquo;ll take care of the rest
+        </h2>
+        <p className="plan__note">
+          Message us on WhatsApp or call. Let us know when you&rsquo;d like to come and how many of
+          you there are.
+        </p>
+        <ReserveButtons />
+        <GettingHere />
+      </Reveal>
     </section>
   );
 }
 
-/** A review's first sentence, set large, and the rest. The words themselves never change. */
+/**
+ * A review's first sentence and the rest. A sentence only ends where the next one starts
+ * with a capital, so a lead never leaves the rest opening mid-sentence. The words
+ * themselves never change.
+ */
 export function splitLead(quote: string): [string, string] {
-  const m = quote.match(/^(.+?[.!?]+)\s+([\s\S]*)$/);
+  const m = quote.match(/^(.+?[.!?]+)\s+([A-Z][\s\S]*)$/);
   return m ? [m[1], m[2]] : [quote, ''];
 }
 
-/**
- * What guests wrote, word for word: each review's first sentence in the display face, the
- * rest beneath it, set loosely across the page like notes in a guest book.
- */
-export function Reviews({ tone = 'shell' }: { tone?: 'shell' | 'sand' }) {
+/** What guests wrote, word for word: the first sentence set larger, the rest beneath. */
+export function Reviews() {
   return (
-    <section className={`section voices voices--${tone}`} aria-labelledby="voices-title">
+    <section className="section voices" aria-labelledby="voices-title">
       <div className="wrap">
-        <Reveal className="voices__head">
-          <h2 id="voices-title" className="display">
-            In our guests&rsquo; <em>words</em>
+        <Reveal className="sectionhead">
+          <p className="label">Guests</p>
+          <h2 id="voices-title" className="h2">
+            In their words
           </h2>
         </Reveal>
         <ul className="voices__list">
           {REVIEWS.map((r, i) => {
             const [lead, rest] = splitLead(r.quote);
             return (
-              <li key={r.name} className={`voices__item voices__item--${i}`}>
-                <Reveal as="figure" delay={i * 120}>
+              <li key={r.name}>
+                <Reveal as="figure" delay={i * 140} className="voice">
                   <blockquote>
-                    <p>
-                      <span className="voices__lead">{lead}</span> {rest}
-                    </p>
+                    <p className="voice__lead">{lead}</p>
+                    {rest && <p>{rest}</p>}
                   </blockquote>
                   <figcaption>
-                    <span>
-                      {r.name}
-                      {r.from && <span className="voices__from">, {r.from}</span>}
-                    </span>
+                    {r.name}
+                    {r.from && <span>, {r.from}</span>}
                   </figcaption>
                 </Reveal>
               </li>
@@ -134,39 +137,14 @@ export function GettingHere() {
   );
 }
 
-/** The four first facts as a frosted strip over the hero film. */
-export function QuickFacts() {
-  return (
-    <ul className="facts glass" aria-label="At a glance">
-      {QUICK_FACTS.map((f) => (
-        <li key={f.label}>
-          <Icon name={f.icon} />
-          <span>{f.label}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Facilities with their icons. compact: a single row of icon and name, for the home page. */
-export function FacilityList({ compact = false }: { compact?: boolean }) {
-  if (compact)
-    return (
-      <ul className="amenities">
-        {FACILITIES.map(({ name, icon }) => (
-          <li key={name}>
-            <Icon name={icon} size={30} />
-            <span>{name}</span>
-          </li>
-        ))}
-      </ul>
-    );
+/** Every stay includes: the facilities, each with its details. */
+export function FacilityList() {
   return (
     <dl className="facilities">
       {FACILITIES.map(({ name, detail, icon }) => (
         <div key={name}>
           <dt>
-            <Icon name={icon} size={28} />
+            <Icon name={icon} size={22} />
             {name}
           </dt>
           {detail.map((d) => (
@@ -185,24 +163,33 @@ export function Footer() {
         <div className="footer__brand">
           <img src="/photos/logo.png" width={160} height={160} alt="" />
           <p className="footer__name">Corniche Beach Resort</p>
-          <p>A Sea Side Getaway. Experience Tranquility.</p>
+          <p>A seaside getaway on Muzhappilangad Drive-in Beach.</p>
         </div>
         <address className="footer__contact">
+          <p className="label">Find us</p>
           <p>
-            <MapPin size={17} strokeWidth={1.5} aria-hidden="true" />
-            <span>
-              {CONTACT.addressLines[0]}, {CONTACT.addressLines[1]}
-            </span>
+            {CONTACT.addressLines[0]}
+            <br />
+            {CONTACT.addressLines[1]}
           </p>
           <p>
-            <Phone size={17} strokeWidth={1.5} aria-hidden="true" />
-            <a href={CONTACT.tel}>{CONTACT.phoneDisplay}</a>
-          </p>
-          <p>
-            <Mail size={17} strokeWidth={1.5} aria-hidden="true" />
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a href={CONTACT.map} target="_blank" rel="noopener">
+              Open in Google Maps
+            </a>
           </p>
         </address>
+        <div className="footer__contact">
+          <p className="label">Talk to us</p>
+          <p>
+            <a href={CONTACT.whatsapp} target="_blank" rel="noopener">
+              WhatsApp
+            </a>
+            <br />
+            <a href={CONTACT.tel}>{CONTACT.phoneDisplay}</a>
+            <br />
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </p>
+        </div>
         <nav aria-label="Footer">
           <ul className="footer__nav">
             <li>

@@ -102,7 +102,8 @@ export function photo(id: PhotoId): Photo {
 
 export const PHONE_DISPLAY = '+91 89518 47310';
 const PHONE_E164 = '918951847310';
-const WHATSAPP_TEXT = "Hello, I'd like to ask about a stay at Corniche Beach Resort.";
+/** Pre-filled so the first message already carries what the host needs to answer. */
+const WHATSAPP_TEXT = "Hello, I'd like to ask about a stay at Corniche Beach Resort.\nDates: \nNumber of guests: ";
 
 export const CONTACT = {
   name: 'Corniche Beach Resort',
@@ -329,9 +330,10 @@ export const GLANCE = {
 export type TourIcon = 'bed' | 'cooking' | 'sofa' | 'trees';
 
 /** Home and Stay: the house room by room, one tab per part of it. */
-export const TOUR: { key: string; title: string; text: string; icon: TourIcon; photos: PhotoId[] }[] = [
+export const TOUR: { key: string; title: string; heading: string; text: string; icon: TourIcon; photos: PhotoId[] }[] = [
   {
     key: 'bedrooms',
+    heading: 'Bedrooms that look out to sea',
     title: 'Bedrooms',
     text: 'Air-conditioned, with a seating and/or dining area. Watch the sea through your room window.',
     icon: 'bed',
@@ -339,6 +341,7 @@ export const TOUR: { key: string; title: string; text: string; icon: TourIcon; p
   },
   {
     key: 'kitchen',
+    heading: 'A kitchen of your own',
     title: 'Kitchenette',
     text: 'A fully equipped kitchenette in every unit, so you can cook your own meals. Asian and halal breakfast is served each morning.',
     icon: 'cooking',
@@ -346,6 +349,7 @@ export const TOUR: { key: string; title: string; text: string; icon: TourIcon; p
   },
   {
     key: 'terraces',
+    heading: 'A swing on the balcony',
     title: 'Balcony and terrace',
     text: 'A balcony swing and a sit-out terrace, open to the palms and the sea.',
     icon: 'sofa',
@@ -353,6 +357,7 @@ export const TOUR: { key: string; title: string; text: string; icon: TourIcon; p
   },
   {
     key: 'garden',
+    heading: 'A garden under the palms',
     title: 'Garden and grounds',
     text: 'A lawn with a thatched gazebo and garden swing, lit up at night, and large private parking, free of charge.',
     icon: 'trees',

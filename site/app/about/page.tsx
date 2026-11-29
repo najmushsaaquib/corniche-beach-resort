@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { GettingHere, ReserveBand, Reviews, TextLink } from '@/components/Blocks';
+import { GettingHere, PageHeader, PlanStay, Reviews, TextLink } from '@/components/Blocks';
 import { Collage } from '@/components/Collage';
 import { Film } from '@/components/Film';
 import { Photo } from '@/components/Photo';
@@ -11,40 +11,32 @@ export const metadata: Metadata = { title: 'About' };
 export default function About() {
   return (
     <>
-      <section className="pagehead">
-        <Photo id="house-dusk" sizes="100vw" variant="bleed" className="pagehead__photo pagehead__photo--high" priority />
-        <div className="pagehead__text wrap">
-          <h1 className="display enter">A holiday home by the sea</h1>
-          <p className="lede enter enter--2">{WELCOME.body}</p>
-        </div>
-      </section>
+      <PageHeader label="Our story" title="A holiday home by the sea" intro={WELCOME.body} photo="house-dusk" />
 
       <section className="section">
         <div className="wrap split">
           <Reveal className="split__text">
-            <h2 className="h2">
-              In front of the <em>drive-in beach</em>
-            </h2>
-            <p className="lede lede--ink">
+            <p className="label">The place</p>
+            <h2 className="h2">In front of the drive-in beach</h2>
+            <p>
               The resort faces Muzhappilangad Drive-in Beach, considered the longest drive-in beach in
               Asia and featured among the top six beaches for driving in the world.
             </p>
             <GettingHere />
             <TextLink href="/explore">Explore the area</TextLink>
           </Reveal>
-          <Reveal delay={120}>
-            <Photo id="sunset-shore" variant="print" sizes="(min-width: 960px) 40vw, 92vw" className="portrait tilt-l" />
+          <Reveal delay={150} className="split__media">
+            <Photo id="sunset-shore" variant="print" sizes="(min-width: 960px) 44vw, 92vw" className="split__photo split__photo--tall tilt-l" />
           </Reveal>
         </div>
       </section>
 
-      <section className="section section--shell">
-        <div className="wrap split split--reverse">
+      <section className="section section--sand">
+        <div className="wrap split split--flip">
           <Reveal className="split__text">
-            <h2 className="h2">
-              A garden, a terrace, <em>and quiet</em>
-            </h2>
-            <p className="lede lede--ink">
+            <p className="label">The grounds</p>
+            <h2 className="h2">A garden, a terrace, and quiet</h2>
+            <p>
               A lawn with a thatched gazebo and garden swings, a terrace and balconies that look over
               the palms to the sea, and room service for your convenience.
             </p>
@@ -54,27 +46,27 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section--sand-deep" aria-labelledby="films-title">
+      <section className="section" aria-labelledby="films-title">
         <div className="wrap">
           <Reveal className="sectionhead">
+            <p className="label">Films</p>
             <h2 id="films-title" className="h2">
               See it for yourself
             </h2>
           </Reveal>
           <div className="films">
             <Reveal>
-              <Film film={FILMS.seaToDoor} />
+              <Film film={FILMS.seaToDoor} className="tilt-l" />
             </Reveal>
-            <Reveal delay={120}>
-              <Film film={FILMS.balcony} />
+            <Reveal delay={140}>
+              <Film film={FILMS.balcony} className="tilt-r" />
             </Reveal>
           </div>
         </div>
       </section>
 
-      <Reviews tone="sand" />
-
-      <ReserveBand />
+      <Reviews />
+      <PlanStay />
     </>
   );
 }

@@ -5,21 +5,19 @@ import { Header } from '@/components/Header';
 import './globals.css';
 import '@/styles/site.css';
 
-// Bodoni Moda (indestructible type*) for headings, with real bold and italic; Jost (also
-// indestructible type*) for text. Both SIL OFL 1.1; licences sit beside the files in app/fonts.
+// Newsreader (Production Type) for headings: a soft, bookish serif with optical sizes, set at
+// regular weight. Source Sans 3 (Adobe) for text. Both SIL OFL 1.1; licences sit beside the
+// files in app/fonts.
 const display = localFont({
   src: [
-    { path: './fonts/BodoniModa-normal-400_900.woff2', weight: '400 900', style: 'normal' },
-    { path: './fonts/BodoniModa-italic-400_900.woff2', weight: '400 900', style: 'italic' },
+    { path: './fonts/Newsreader-normal.woff2', weight: '200 800', style: 'normal' },
+    { path: './fonts/Newsreader-italic.woff2', weight: '200 800', style: 'italic' },
   ],
   variable: '--font-display',
   display: 'swap',
 });
 const text = localFont({
-  src: [
-    { path: './fonts/Jost-normal-300_600.woff2', weight: '300 600', style: 'normal' },
-    { path: './fonts/Jost-italic-300_500.woff2', weight: '300 500', style: 'italic' },
-  ],
+  src: [{ path: './fonts/SourceSans3-normal.woff2', weight: '200 900', style: 'normal' }],
   variable: '--font-text',
   display: 'swap',
 });
@@ -35,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#18203a',
+  themeColor: '#f7f3ec',
   colorScheme: 'light',
 };
 

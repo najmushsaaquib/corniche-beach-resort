@@ -1,145 +1,148 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { FacilityList, QuickFacts, ReserveBand, ReserveButtons, Reviews, TextLink } from '@/components/Blocks';
+import { PlanStay, ReserveButtons, Reviews, TextLink } from '@/components/Blocks';
 import { Collage } from '@/components/Collage';
 import { Film } from '@/components/Film';
 import { Hanger } from '@/components/Hanger';
 import { HeroVideo } from '@/components/HeroVideo';
 import { Photo } from '@/components/Photo';
 import { Reveal } from '@/components/Reveal';
-import { RoomTour } from '@/components/RoomTour';
-import { FILMS, GLANCE, HERO, PLACES } from '@/content/resort';
+import { Spaces } from '@/components/Spaces';
+import { photoSource } from '@/lib/photo';
+import { FILMS, GLANCE, HERO, PLACES, type PhotoId } from '@/content/resort';
 
-/** The print wall before the gallery link: a mix of sea, house and rooms. */
-const WALL = ['sea-fence', 'house-day', 'terrace', 'sunset-shore', 'garden-swing', 'shore-road', 'house-lights'] as const;
+/** The drying line near the end: a mix of sea, house and rooms. */
+const LINE: PhotoId[] = [
+  'sea-fence',
+  'house-day',
+  'terrace',
+  'sunset-shore',
+  'garden-swing',
+  'bedroom-sea',
+  'shore-road',
+  'house-lights',
+];
 
 export default function Home() {
   return (
     <>
-      {/* 1. The sea, then straight to booking. */}
+      {/* 1. The sea, the name, one invitation. */}
       <section className="hero">
         <HeroVideo />
-        <div className="hero__veil" aria-hidden="true" />
+        <div className="hero__shade" aria-hidden="true" />
         <div className="hero__text wrap">
-          <h1 className="display display--hero enter">
-            Corniche <em>Beach Resort</em>
-          </h1>
-          <p className="lede enter enter--2">{HERO.line}</p>
+          <p className="label label--light enter">Muzhappilangad · Kannur · Kerala</p>
+          <h1 className="h1 h1--hero enter enter--2">Corniche Beach Resort</h1>
+          <p className="hero__line enter enter--3">{HERO.line}</p>
           <div className="enter enter--3">
-            <ReserveButtons />
+            <ReserveButtons tone="light" />
           </div>
         </div>
-        <div className="hero__facts wrap enter enter--3">
-          <QuickFacts />
+      </section>
+
+      {/* 2. Where it is and what it is, in a breath. */}
+      <section className="section intro" aria-labelledby="intro-title">
+        <div className="wrap intro__grid">
+          <Reveal className="intro__text">
+            <p className="label">Welcome</p>
+            <h2 id="intro-title" className="intro__statement">
+              A white house among the coconut palms, in front of the longest drive-in beach in Asia.
+            </h2>
+            <p>{GLANCE.body}</p>
+            <TextLink href="/about">Our story</TextLink>
+          </Reveal>
+          <div className="intro__photos">
+            <img className="glow" src={photoSource('house-dusk').small} alt="" loading="lazy" decoding="async" />
+            <Collage photos={GLANCE.photos} />
+          </div>
         </div>
       </section>
 
-      {/* 2. The house itself, within the first scroll. */}
-      <section className="section glance" aria-labelledby="glance-title">
-        <div className="wrap glance__grid">
-          <Reveal className="glance__text">
-            <h2 id="glance-title" className="display">
-              A white house among the palms, <em>facing the sea</em>
-            </h2>
-            <p className="lede lede--ink">{GLANCE.body}</p>
-            <TextLink href="/about">About the resort</TextLink>
-          </Reveal>
-          <Collage photos={GLANCE.photos} />
-        </div>
+      {/* 3. The house, one part at a time. */}
+      <section className="section section--sand grain" aria-labelledby="house-title">
         <div className="wrap">
-          <Reveal className="glance__facilities">
-            <FacilityList compact />
+          <Reveal className="sectionhead sectionhead--split">
+            <div>
+              <p className="label">The house</p>
+              <h2 id="house-title" className="h2">
+                Inside and out
+              </h2>
+            </div>
+            <TextLink href="/stay">Everything about the stay</TextLink>
           </Reveal>
+          <Spaces />
         </div>
       </section>
 
-      {/* 3. Inside, room by room. */}
-      <section className="rooms" aria-labelledby="rooms-title">
-        <div className="wrap rooms__head">
-          <h2 id="rooms-title" className="display">
-            Inside the <em>house</em>
-          </h2>
-          <TextLink href="/stay">The stay</TextLink>
-        </div>
-        <RoomTour />
+      {/* 4. A breath of sea, edge to edge. */}
+      <section className="breather" aria-label="The sea at sunset">
+        <Photo id="sunset-palms" variant="bleed" sizes="100vw" className="breather__photo" />
+        <Reveal className="breather__text wrap">
+          <p>Waves, then sand you can drive along, then the palms, then the house.</p>
+        </Reveal>
       </section>
 
-      {/* 4. The best of where it is: the drone film as a mounted print (it is a small file, so
-          it is never blown up past what it holds), then the beach, the fort and the hills. */}
-      <section className="prime" aria-labelledby="prime-title">
-        <div className="wrap prime__intro">
-          <Reveal className="prime__text">
-            <h2 id="prime-title" className="display">
-              From the surf <em>to your door</em>
-            </h2>
-            <p className="lede lede--ink">
-              Waves, then sand you can drive along, then the beach road, the palms and the house. That is
-              the whole journey from the sea to your room.
-            </p>
-          </Reveal>
-          <Reveal className="prime__film" delay={120}>
-            <Film film={FILMS.seaToDoor} className="tilt-r" />
-          </Reveal>
-        </div>
-
-        <div className="wrap prime__places">
-          <Reveal className="prime__head">
-            <h2 className="display">
-              Around the <em>resort</em>
-            </h2>
+      {/* 5. From the sea to the door on film, then the places nearby. */}
+      <section className="section" aria-labelledby="around-title">
+        <div className="wrap">
+          <div className="journey">
+            <Reveal className="journey__text">
+              <p className="label">On film</p>
+              <h2 className="h2">From the surf to your door</h2>
+              <p>
+                A drone&rsquo;s flight from the waves, over the sand you can drive on, across the beach
+                road and the palms, to the house.
+              </p>
+            </Reveal>
+            <Reveal className="journey__film" delay={150}>
+              <Film film={FILMS.seaToDoor} className="tilt-r" />
+            </Reveal>
+          </div>
+          <Reveal className="sectionhead sectionhead--split">
+            <div>
+              <p className="label">Around Muzhappilangad</p>
+              <h2 id="around-title" className="h2">
+                The beach, a fort and the hills
+              </h2>
+            </div>
             <TextLink href="/explore">Explore the area</TextLink>
           </Reveal>
-          <div className="spots">
+          <ul className="places">
             {PLACES.map((p, i) => (
-              <Reveal key={p.id} delay={i * 110} className={`spots__item spots__item--${i}`}>
-                <Link className="spot" href={`/explore#${p.id}`}>
-                  <Photo
-                    id={p.photo}
-                    variant={i === 0 ? 'plain' : 'print'}
-                    sizes={i === 0 ? '(min-width: 960px) 64vw, 92vw' : '(min-width: 960px) 28vw, 80vw'}
-                    caption={false}
-                    credit={false}
-                    className="spot__photo"
-                  />
-                  <span className="spot__text">
-                    <span className="spot__where">{p.where}</span>
-                    <span className="spot__name">{p.name}</span>
-                  </span>
-                </Link>
-              </Reveal>
+              <li key={p.id}>
+                <Reveal delay={i * 140}>
+                  <Link className="place" href={`/explore#${p.id}`}>
+                    <Photo id={p.photo} variant="print" credit={false} className={`place__photo ${i % 2 ? 'tilt-r' : 'tilt-l'}`} sizes="(min-width: 960px) 30vw, 78vw" />
+                    <p className="label">{p.where}</p>
+                    <h3 className="h4">{p.name}</h3>
+                    <p className="place__text">{p.text}</p>
+                  </Link>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* 5. What guests wrote, word for word. */}
+      {/* 6. What guests wrote, word for word. */}
       <Reviews />
 
-      {/* 6. A wall of prints (a drying line on phones), then the full gallery. */}
-      <section className="section section--sand-deep wall" aria-labelledby="wall-title">
+      {/* 7. The drying line, then the full gallery. */}
+      <section className="section section--sand lineup" aria-labelledby="line-title">
         <div className="wrap">
-          <Reveal className="wall__head">
-            <h2 id="wall-title" className="display">
-              A look <em>around</em>
-            </h2>
+          <Reveal className="sectionhead sectionhead--split">
+            <div>
+              <p className="label">A look around</p>
+              <h2 id="line-title" className="h2">
+                Pegged up to dry
+              </h2>
+            </div>
+            <TextLink href="/gallery">The full gallery</TextLink>
           </Reveal>
-          <Hanger className="wall__prints" label="A look around: photos">
-            {WALL.map((id, i) => (
-              <div key={id} className={`wall__item wall__item--${i}`}>
-                <Photo id={id} variant="print" sizes="(min-width: 960px) 24vw, 72vw" />
-              </div>
-            ))}
-          </Hanger>
-          <div className="wall__cta">
-            <Link className="btn btn--navy btn--big" href="/gallery">
-              See the full gallery
-              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-          </div>
         </div>
+        <Hanger photos={LINE} label="A look around: photos of the resort" />
       </section>
 
-      <ReserveBand />
+      <PlanStay />
     </>
   );
 }
