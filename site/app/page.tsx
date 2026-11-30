@@ -119,10 +119,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. What guests wrote, word for word. */}
-      <Reviews />
-
-      {/* 6. A wall of prints (a drying line on phones), then the full gallery. */}
+      {/* 5. A wall of prints (a drying line on phones), then the full gallery. */}
       <section className="section section--sand-deep wall" aria-labelledby="wall-title">
         <div className="wrap">
           <Reveal className="wall__head">
@@ -145,6 +142,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 6. What guests wrote, word for word: the most reading, so it comes last. */}
+      <Reviews />
 
       <ReserveBand />
     </>

@@ -2337,8 +2337,9 @@
     -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
   }
+  /* Tabs snap to the middle, so the chosen one can sit centred (RoomTour slides it there). */
   .tour__tab {
-    scroll-snap-align: start;
+    scroll-snap-align: center;
   }
 }
 

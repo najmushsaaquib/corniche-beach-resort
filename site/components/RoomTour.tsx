@@ -44,6 +44,18 @@ export function RoomTour() {
     };
   }, []);
 
+  // When a tab is chosen, slide the row so it sits in the middle: the one before shows on
+  // the left and the next ones on the right, so there is no need to scroll the row by hand.
+  // Only the row scrolls, never the page.
+  useEffect(() => {
+    const el = row.current;
+    const tab = tabs.current[TOUR.findIndex((room) => room.key === shown)];
+    if (!el || !tab || el.scrollWidth <= el.clientWidth) return;
+    const left = tab.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: left - (el.clientWidth - tab.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+  }, [shown]);
+
   const onKey = (event: KeyboardEvent, at: number) => {
     const to = nextTab(event.key, at, TOUR.length);
     if (to === null) return;
