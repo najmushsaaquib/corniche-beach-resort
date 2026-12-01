@@ -12,7 +12,7 @@ Next.js 16 App Router, statically exported, with custom CSS (no Tailwind, no CSS
 ## Users
 Families and small groups, mostly from Kerala and Bangalore, planning a quiet weekend beach staycation. They want somewhere calm, safe, clean and halal-friendly near Muzhappilangad beach. They usually check the place on a phone, then message or call to reserve.
 
-A secondary audience is the resort's owners. This redesign is a private proposal built to show them, so it must read as clearly *their* place, made better.
+A secondary audience is the resort's owners. This redesign is a proposal built to show them (the repo is public; the site is not yet theirs), so it must read as clearly *their* place, made better.
 
 ## Product Purpose
 This is a one-page website for Corniche Beach Resort, a small seaside holiday home at Muzhappilangad, Kannur, Kerala. It has to make a family feel the calm of the place, show what the stay includes and what's nearby, and get them to message on WhatsApp or call to reserve. Success means more direct enquiries and owners who say "yes, use this".
